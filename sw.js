@@ -2,7 +2,7 @@
    Ține aplicația disponibilă fără internet. Datele elevilor NU trec pe aici:
    ele stau în IndexedDB, pe telefon, și nu sunt atinse de cache.
    La fiecare versiune nouă schimbă CACHE (ex. "catalog-efs-v1.13"), ca telefoanele să ia fișierele noi. */
-const CACHE = "catalog-efs-v1.13";
+const CACHE = "catalog-efs-v1.14";
 const FILES = ["./", "./index.html", "./manifest.webmanifest", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
