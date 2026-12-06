@@ -3822,13 +3822,32 @@ function annualCard(s) {
     <div class="qbtns">${QUAL.map(q => `<button type="button" class="qb ${a.Q === q ? "on" : ""} ${a.sug === q ? "sug" : ""}" data-act="setAnQ" data-s="${s.id}" data-q="${q}" title="${QNAME[q]}">${q}</button>`).join("")}</div></div>`;
   return `<div class="annual"><span><b>Media anuală (MA)</b><br><small class="muted">${a.n ? annualLine(a) : "nicio notă încă"}</small></span><b class="annv ${a.avg !== null && a.avg < 5 ? "low" : ""}">${a.avg === null ? "–" : fmt2(a.avg)}${a.avg !== null && a.prov ? "*" : ""}</b></div>`;
 }
+/* NC: fiecare oră din modul cu nota C și cartonașele, notele C manuale și calculul */
+function ncTable(e, s, r) {
+  const ls = S.lessons.filter(l => l.evalId === e.id).sort((a, b) => a.date.localeCompare(b.date));
+  const items = ls.map(l => {
+    const att = attOf(l, s.id), g = lessonC(l, s), cs = lessonCards(l, s.id), old = num(l.c[s.id]);
+    const why = cs.length ? cs.map(c => `${CARDS[c.k].e} ${c.m ? esc(c.m) : `<span class="muted">fără motiv</span>`}`).join("<br>")
+      : old !== null && LEGACY_CARD[old] ? `${CARDS[LEGACY_CARD[old]].e} <span class="muted">notă veche</span>`
+      : att === "a" ? `<span class="muted">absent</span>` : att === "i" ? `<span class="muted">învoit</span>` : g === null ? `<span class="muted">fără notă</span>` : "–";
+    return { d: l.date, v: g, why, h: `#/clasa/${l.classId}/ora/${l.id}` };
+  }).concat(r.cmL.map(x => ({ d: x.d || "", v: num(x.v), why: `<span class="muted">notă C manuală</span>`, man: true, h: `#/eval/${e.id}` })))
+    .sort((a, b) => (a.d || "").localeCompare(b.d || ""));
+  const vals = items.map(x => x.v).filter(v => v !== null);
+  const td = "padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:top";
+  return `<table style="border-collapse:collapse;font-size:.92rem;width:100%;margin-top:10px">
+    <thead><tr><th style="${td};text-align:left" class="muted">Data</th><th style="${td}" class="muted">C</th><th style="${td};text-align:left" class="muted">Cartonaș</th></tr></thead>
+    <tbody>${items.length ? items.map(x => `<tr data-x data-act="goto" data-h="${x.h}" style="cursor:pointer"><td style="${td};white-space:nowrap">${x.man ? "✎ " : ""}${x.d ? roDate(x.d).slice(0, 5) : "–"}</td><td style="${td};text-align:center"><b class="${x.v !== null && x.v < 5 ? "low" : ""}">${x.v === null ? "–" : fmtN(x.v)}</b></td><td style="${td}">${x.why}</td></tr>`).join("")
+      : `<tr><td colspan="3" style="${td}" class="muted">Nicio oră în acest modul.</td></tr>`}</tbody>
+    <tfoot><tr><td style="padding:6px 8px"><b>Media</b></td><td style="padding:6px 8px;text-align:center"><b>${vals.length ? fmt2(mean(vals)) : "–"}</b></td><td style="padding:6px 8px">${r.Ccalc !== null ? `→ NC <b>${r.Ccalc}</b>${r.ncAw && r.C !== r.Ccalc ? ` <span class="muted small">(acordată: ${r.C})</span>` : ""}` : ""}</td></tr></tfoot></table>`;
+}
 /* apăsat pe o notă din șir: de unde vine */
 ACT.noteInfo = el => {
   const s = stu(el.dataset.s), g = s && gradesOf(s), n = g && g.notes[+el.dataset.i - 1]; if (!n) return;
   const e = n.e, row = (k, v) => `<tr><td class="muted" style="padding:4px 12px 4px 0;white-space:nowrap">${k}</td><td style="padding:4px 0">${v}</td></tr>`;
   const ncX = n.k === "NC" && !n.r.ncAw;
   let rows = row(ncX ? "Data (estimată)" : n.k === "NC" ? "Acordată la" : "Data", n.d ? roDate(n.d) + (n.t ? ` · ora ${esc(n.t)}` : "") + (ncX ? ` <span class="muted small">– sfârșitul modulului</span>` : "") : "–") + row("Evaluarea", esc(e.name));
-  let go2 = `#/eval/${e.id}`, goT = "Deschide evaluarea", extra = "";
+  let go2 = `#/eval/${e.id}`, goT = "Deschide evaluarea", extra = "", extraBody = "";
   if (n.k === "NP") {
     const p = n.p, x = n.res, u = p.unit ? ` ${esc(p.unit)}` : "";
     rows += row("Proba", `<b>${esc(p.name)}</b>${p.optional ? " (opțională)" : ""}`);
@@ -3842,15 +3861,13 @@ ACT.noteInfo = el => {
     if (n.raw !== n.v) rows += row("Nota dată", fmtN(n.raw));
     if (n.l) { go2 = `#/clasa/${n.l.classId}/ora/${n.l.id}`; goT = "Deschide lecția"; }
   } else {
-    const r = n.r, cl = cardsOfEval(e, s);
-    rows += row("Ore notate", r.cN ? `${r.cN} · media ${fmt2(r.cOre)}` : "–");
-    if (r.cmL.length) rows += row("Note C manuale", r.cmL.map(x => fmtN(num(x.v))).join(", "));
-    rows += row("Cartonașe", cl.length ? cl.map(c => `${CARDS[c.k].e} ${roDate(c.date).slice(0, 5)}${c.m ? ` – ${esc(c.m)}` : ""}`).join("<br>") : "niciunul");
+    const r = n.r;
+    extraBody = ncTable(e, s, r);
     if (!r.ncAw) rows += row("Stare", "neacordată încă · media de până azi");
     else { rows += row("Stare", e.closed ? "acordată · evaluare închisă" : "acordată – nu se mai schimbă"); if (r.Ccalc !== null && r.Ccalc !== r.C) rows += row("Media orelor acum", `${r.Ccalc} <span class="muted small">(s-a schimbat după acordare)</span>`); }
     if (!e.closed) extra = r.ncAw ? `<button class="btn ghost" data-x data-act="unawardNC1" data-e="${e.id}" data-s="${s.id}">Scoate acordarea</button>` : `<button class="btn sec" data-x data-act="awardNC1" data-e="${e.id}" data-s="${s.id}">☐ Acordă NC</button>`;
   }
-  modal(`${noteTag(n)}: ${n.v}${n.prov ? "*" : ""} · ${NK[n.k]}`, `<p class="small muted" style="margin-top:0">${esc(s.name)}</p><table style="border-collapse:collapse;font-size:.95rem">${rows}</table>
+  modal(`${noteTag(n)}: ${n.v}${n.prov ? "*" : ""} · ${NK[n.k]}`, `<p class="small muted" style="margin-top:0">${esc(s.name)}</p><table style="border-collapse:collapse;font-size:.95rem">${rows}</table>${extraBody}
     <div class="annual" style="margin-top:12px"><span><b>MA</b><br><small class="muted">din ${g.notes.length} ${g.notes.length === 1 ? "notă" : "note"}</small></span><b class="annv">${g.avg === null ? "–" : fmt2(g.avg)}${g.prov ? "*" : ""}</b></div>`,
     `<button class="btn ghost" data-x>Închide</button>${extra}<button class="btn" data-x data-act="goto" data-h="${go2}">${goT}</button>`);
 };
