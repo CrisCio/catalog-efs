@@ -110,6 +110,8 @@ h3{font-size:1rem;margin:14px 0 6px}
 .b-perf{background:var(--orange-l);color:var(--orange)}
 .b-ab{background:var(--red-l);color:var(--red)}
 .b-ab.click,.cnote.click{cursor:pointer}
+.ldbtn{border:0;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;padding:7px 12px}
+.badge.b-av{background:var(--yellow-l);color:var(--yellow);border:1px solid #e0b100}
 .cnote.click b{text-decoration:underline dotted;text-underline-offset:3px}
 @keyframes flashCard{0%,40%{box-shadow:0 0 0 3px var(--red)}100%{box-shadow:0 0 0 0 transparent}}
 .flash{animation:flashCard 1.8s ease-out}
@@ -248,16 +250,30 @@ a.chip.on{color:var(--green-d)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .b-med,:root:not([data-theme="light"]) .medx-big{background:#c23a52}}
 .list.stu > li.srow{display:block;padding:10px 2px}
 .srow-h{display:flex;align-items:center;gap:8px}
-.srow-h .nm{flex:1;min-width:0;font-weight:650;color:var(--ink);text-decoration:none}
+.srow-h .nmw{flex:1;min-width:0}
+.srow-h .nm{font-weight:650;color:var(--ink);text-decoration:none}
+.gen.gsm{width:22px;height:22px;font-size:.72rem;border-radius:6px;vertical-align:1px}
+/* capul listei de elevi: bandă cu fundal, rămâne sus la derulare (sub bara de sus) */
+.stuhd{display:flex;justify-content:space-between;align-items:center;margin:-14px -14px 6px;padding:4px 14px;background:var(--card2);border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;position:sticky;top:var(--tb-h,56px);z-index:4}
+.sorth{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;color:var(--muted);font:inherit;font-size:1.05rem;font-weight:800;cursor:pointer;padding:6px 4px;min-height:40px}
+.sorth.on{color:var(--ink)}
+.stri{width:13px;height:11px;display:block}
 .srow-h .arrow{min-width:38px;min-height:38px;font-size:1.05rem;flex:none}
 .srow-h .arrow.on{background:var(--green-l);border-color:var(--green);color:var(--green-d)}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 70px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0 0}
 .pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:650;background:var(--card2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .pill.p-ok{background:var(--green-l);border-color:transparent;color:var(--green-d)}
+.pill.pann{margin-left:auto}
+.pill.gn{cursor:pointer;color:var(--ink)}
+.pill.gn.k-NP{border-color:var(--green)}
+/* culorile notelor: NP verde, NB albastru, NC violet */
+.pill.gn.k-NB{border-color:#3B9EFF;background:rgba(59,158,255,.14)}
+.pill.gn.k-NC{border-color:#8F6BFF;background:rgba(143,107,255,.12)}
+.pill.gn.p-bad{border-color:var(--red);color:var(--red)}
 .pill.p-bad{background:var(--red-l);border-color:var(--red);color:var(--red)}
 .pill.p-warn{background:var(--yellow-l);border-color:transparent;color:var(--yellow)}
 .pill.p-med{background:#9b1c31;border-color:transparent;color:#fff}
-.hist{margin:8px 0 2px 70px;border-left:3px solid var(--line);padding-left:10px}
+.hist{margin:8px 0 2px 0;border-left:3px solid var(--line);padding-left:10px}
 .hrow{display:flex;gap:10px;padding:6px 4px;border-bottom:1px dashed var(--line);font-size:.86rem;cursor:pointer;border-radius:6px}
 .hrow:last-child{border-bottom:0}
 .hrow:hover{background:var(--card2)}
@@ -283,9 +299,17 @@ a.chip.on{color:var(--green-d)}
 
 /* ---------- v1.8: cartonașe, test B, grafice de dezvoltare ---------- */
 .cardbtns{display:flex;gap:6px;align-items:center}
-.cbtn{flex:1;min-width:0;min-height:46px;border-radius:10px;border:2px solid var(--line);background:var(--card2);font-weight:800;font-size:1rem;cursor:pointer;color:var(--ink)}
-.cbtn:active{transform:translateY(1px)}
-.cbtn:disabled{opacity:.45;cursor:default}
+/* v1.15: cartonașele fără chenar – iconiță colorată + valoarea dedesubt */
+.cbtn{flex:1;min-width:0;min-height:52px;border:0;border-radius:10px;background:transparent;cursor:pointer;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 0;font-weight:800;font-size:.9rem;transition:transform .08s}
+.cbtn:hover{background:var(--card2)}
+.cbtn:active{transform:scale(.9)}
+.cbtn:disabled{opacity:.4;cursor:default}
+.cbtn .cd{display:block;width:22px;height:30px;border-radius:4px}
+.cbtn .cd.y{background:#FFD000;box-shadow:inset 0 0 0 1.5px #B89400}
+.cbtn .cd.o{background:#FF6A00;box-shadow:inset 0 0 0 1.5px #B84A00}
+.cbtn .cd.r{background:#FF2020;box-shadow:inset 0 0 0 1.5px #B01010}
+.cbtn .cs,.iconbtn.tri .cs{display:block;width:30px;height:30px}
+.cbtn.has .cd{outline:2.5px solid var(--ink);outline-offset:2px}
 .cnote{flex:none;min-width:54px;text-align:right;font-size:.82rem;color:var(--muted);line-height:1.1}
 .cnote b{display:block;font-size:1.35rem;color:var(--ink)}
 .cardlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -325,10 +349,11 @@ table.t.compact td.aprobes{text-align:left;min-width:190px;vertical-align:top}
 table.t.compact .stick{max-width:118px;white-space:normal;font-size:.85rem}
 .apb .enm{font-weight:700;font-size:.8rem;margin-bottom:4px}
 .apb+.apb{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px}
-/* ⭐ NL – notă la lecție; C cu note manuale */
-.cbtn.c-nl{flex:0 0 52px;border-color:#e0b100;color:#a87800}
-.cchip.nl{border-color:#e0b100;background:rgba(224,177,0,.12)}
-.bchip.nl{border-color:#e0b100;background:rgba(224,177,0,.12)}
+/* ⭐ NB – notă bonus; C cu note manuale */
+.cbtn.c-nl{flex:1}
+.cchip.nl{border-color:#3B9EFF;background:rgba(59,158,255,.14)}
+.bchip.nl{border-color:#3B9EFF;background:rgba(59,158,255,.14)}
+.nbs{width:13px;height:13px;vertical-align:-1px;display:inline-block}
 .cval{display:block;margin-bottom:4px}
 .nlpick{display:flex;gap:8px;flex-wrap:wrap}
 .nlpick .btn{font-size:1.35rem;min-width:60px;min-height:52px;justify-content:center}
@@ -546,17 +571,19 @@ const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"];
 
 /* ===================== CATALOG EF – aplicația ===================== */
 const KEY = "catalogEF_app_v1";
-const APP_VER = "1.14";
+const APP_VER = "1.15";
 const DEFAULT_SPORTS = ["Atletism", "Fotbal", "Handbal", "Baschet", "Volei"];
 const DEFAULT_LISTS = {
   masuri: ["Atenționare verbală", "Discuție cu elevul", "Anunțat dirigintele", "Discuție cu părinții", "Notă scăzută la comportament (C)"],
   abateri: ["A refuzat sarcina", "Nu a venit echipat", "Deranjează ora", "Limbaj nepotrivit", "A îmbrâncit / lovit un coleg", "Nu respectă regulile de siguranță", "Comportament nesportiv (fair-play)"],
-  motive: ["Cerere de la părinte", "Activitate școlară", "Competiție sportivă", "Cabinetul medical", "Indispoziție de moment"]
+  motive: ["Cerere de la părinte", "Activitate școlară", "Competiție sportivă", "Cabinetul medical", "Indispoziție de moment"],
+  bonus: ["Activitate", "Implicare", "Răspuns oral", "Ajutor colegi", "Arbitraj"],
+  avert: ["Vorbește în timpul explicației", "Nu este atent", "Întârzie la aliniere", "Nu respectă indicațiile", "Joacă necontrolat"]
 };
 const DAYS = ["Luni", "Marți", "Miercuri", "Joi", "Vineri"];
 const DAYS_SHORT = ["Lu", "Ma", "Mi", "Jo", "Vi"];
 function defaultSlots() { return Array.from({ length: 7 }, (_, i) => { const h = 8 + i; return { start: `${String(h).padStart(2, "0")}:30`, end: `${String(h + 1).padStart(2, "0")}:20` }; }); }
-const LIST_TITLES = { abateri: "Abateri disciplinare", masuri: "Măsuri luate", motive: "Motive de învoire", sports: "Sporturi (pentru elevii de performanță)", rezultate: "Rezultate la competiții", bioExtra: "Măsurători suplimentare (dezvoltare fizică)" };
+const LIST_TITLES = { abateri: "Abateri disciplinare", masuri: "Măsuri luate", motive: "Motive de învoire", bonus: "Motive pentru nota bonus (NB)", avert: "Motive de avertisment", sports: "Sporturi (pentru elevii de performanță)", rezultate: "Rezultate la competiții", bioExtra: "Măsurători suplimentare (dezvoltare fizică)" };
 
 /* ---------- utilitare ---------- */
 const $ = (s, r = document) => r.querySelector(s);
@@ -685,7 +712,6 @@ function studentsOf(cid) { return S.students.filter(s => s.classId === cid).sort
 function evalsOf(cid) { return S.evals.filter(e => e.classId === cid).sort((a, b) => (modKey(a) - modKey(b)) || ((a.created || 0) - (b.created || 0))); }
 function modKey(e) { return typeof e.mod === "number" ? e.mod : 99; }
 function lessonsOf(cid) { return S.lessons.filter(l => l.classId === cid).sort((a, b) => a.date < b.date ? -1 : a.date > b.date ? 1 : 0); }
-function effW(e) { return (e && e.weights) || S.settings.weights; }
 function yearsList() {
   const set = new Set(S.classes.filter(c => c.schoolId === S.activeSchool).map(c => c.year));
   const cur = schoolYearOf(); set.add(cur);
@@ -695,26 +721,71 @@ function yearsList() {
 function edata(e, sid) { const d = e.data[sid] || (e.data[sid] = { res: {}, bs: [], cs: [] }); if (!Array.isArray(d.bs)) d.bs = []; if (!Array.isArray(d.cs)) d.cs = []; return d; }
 function hasPartial(s) { return (s.scutiri || []).some(x => x.type === "partial" || x.type === "perioada"); }
 
-/* Situația unui elev la o evaluare */
+/* Situația unui elev la o evaluare (gimnaziu, v1.15):
+   pn = notele probelor (NP), nlL = ⭐ NB de la lecții, bL = NB puse în evaluare, C = NC (comportament).
+   La evaluarea închisă, NC rămâne cel de la închidere (e.snap[id].C). */
 function studentEval(e, s) {
   if (isPrimE(e)) return studentEvalQ(e, s);
-  const w = effW(e), d = e.data[s.id] || { res: {}, bs: [] };
+  const d = e.data[s.id] || { res: {}, bs: [] };
   const scutit = hasScutireAn(s);
   const pn = e.probes.map(p => (scutit ? null : probeNote(p, (d.res || {})[p.id], s.g)));
   const nlL = scutit ? [] : nlOfEval(e, s);
-  const NL = nlL.length ? roundNote(mean(nlL.map(x => num(x.v)))) : null;
-  const A = scutit ? null : calcA(e.probes, d.res, s.g, NL);
   const bL = scutit ? [] : bList(d);
-  const B = scutit ? null : calcB(d);
   const cs = scutit ? [] : S.lessons.filter(l => l.evalId === e.id).map(l => lessonC(l, s)).filter(x => x !== null);
   const cmL = scutit ? [] : cmList(d);
-  // C = media notelor de la ore și a notelor C manuale (fiecare cât o oră), rotunjită
+  // NC = media notelor de la ore și a notelor C manuale (fiecare cât o oră), rotunjită
   const cAll = cs.concat(cmL.map(x => num(x.v)));
-  const C = cAll.length ? roundNote(mean(cAll)) : null;
-  let M = scutit ? null : calcFinalM(A, B, C, w);
-  let F = M === null ? null : roundNote(M);
-  if (e.closed && e.snap && e.snap[s.id]) { M = e.snap[s.id].M; F = e.snap[s.id].F; }
-  return { pn, A, NL, nlL, B, bL, bN: bL.length, C, cOre: mean(cs), cN: cs.length, cmL, M, F, scutit };
+  const Ccalc = scutit || !cAll.length ? null : roundNote(mean(cAll));
+  let C = Ccalc;
+  const sn = e.closed && e.snap && e.snap[s.id];
+  if (sn && !scutit && "C" in sn) C = sn.C;
+  // NC acordată de profesor: valoarea și data se fixează (e.ncAw = { d: "AAAA-LL-ZZ", v: { idElev: nota } })
+  const aw = !scutit && e.ncAw && e.ncAw.v && num(e.ncAw.v[s.id]) !== null ? e.ncAw : null;
+  if (aw) C = num(aw.v[s.id]);
+  return { pn, nlL, bL, bN: bL.length, C, Ccalc, ncAw: aw ? aw.d : null, cOre: mean(cs), cN: cs.length, cmL, scutit };
+}
+
+/* ---------- șirul de note (v1.15) ----------
+   NP = nota unei probe motrice: fiecare probă e o notă de sine stătătoare (data = ziua în care s-a trecut rezultatul)
+   NB = notă bonus: ⭐ de la lecție (l.nl) și notele puse în evaluare (d.bs; cele vechi, fără motiv, au fost note orale)
+   NC = comportament, una pe evaluare (modul). Până o acorzi („☐ Acordă NC”) e provizorie („*”), intră în MA
+        cu media de până azi și stă în șir la sfârșitul modulului; acordată, primește data acordării și se fixează
+   MA = media tuturor notelor din șir, cu două zecimale. Numerotarea (NP1, NB2, NC3…) urmează data notelor. */
+const NK = { NP: "Notă la proba motrică", NB: "Notă bonus", NC: "Notă la comportament" };
+function evalEnd(e) { const c = cls(e.classId); return c && typeof e.mod === "number" ? ((yearMods(c.year)[e.mod] || {}).to || null) : null; }
+function evalDone(e) { const to = evalEnd(e); return !!e.closed || (!!to && todayISO() > to); }
+function evalNotes(e, s, r) {
+  if (isPrimE(e)) return [];
+  r = r || studentEval(e, s); if (r.scutit) return [];
+  const out = [], d = e.data[s.id] || { res: {} }, t = todayISO(), end = evalEnd(e), fall = end && end < t ? end : t;
+  e.probes.forEach((p, i) => {
+    const res = (d.res || {})[p.id] || {}; if (res.x || r.pn[i] === null || r.pn[i] === undefined) return;
+    out.push({ k: "NP", v: roundNote(r.pn[i]), raw: r.pn[i], d: res.dr || res.dv || res.dg || res.di || fall, e, p, res });
+  });
+  r.nlL.forEach(x => out.push({ k: "NB", v: roundNote(num(x.v)), raw: num(x.v), d: x.d, t: x.t || "", m: x.m || "", e, l: x.l }));
+  r.bL.forEach(x => out.push({ k: "NB", v: roundNote(num(x.v)), raw: num(x.v), d: x.d || fall, m: x.m !== undefined ? x.m : "Răspuns oral", e }));
+  if (r.C !== null) {
+    const ld = S.lessons.filter(l => l.evalId === e.id).map(l => l.date).sort().pop();
+    out.push({ k: "NC", v: r.C, d: r.ncAw || end || ld || fall, prov: !r.ncAw, e, r });
+  }
+  return out;
+}
+/* toate notele elevului din anul clasei, numerotate; null la primar și pregătitoare */
+function gradesOf(s) {
+  const c = cls(s.classId); if (!c || !classGim(c.id)) return null;
+  if (hasScutireAn(s)) return { scut: true, notes: [], avg: null, prov: false };
+  const es = evalsOf(c.id), ord = { NP: 0, NB: 1, NC: 2 };
+  let notes = [];
+  es.forEach(e => { notes = notes.concat(evalNotes(e, s)); });
+  notes.sort((a, b) => a.d.localeCompare(b.d) || ord[a.k] - ord[b.k] || (a.t || "").localeCompare(b.t || ""));
+  notes.forEach((n, i) => { n.i = i + 1; });
+  const prov = es.some(e => typeof e.mod === "number" && !evalDone(e)) || notes.some(n => n.prov);
+  return { scut: false, notes, avg: notes.length ? r2(mean(notes.map(n => n.v))) : null, prov };
+}
+function noteTag(n) { return `${n.k}${n.i}`; }
+/* o notă ca etichetă: NP1: 9 (apăsată arată de unde vine) */
+function notePill(s, n) {
+  return `<span class="pill gn k-${n.k} ${n.v < 5 ? "p-bad" : ""}" data-act="noteInfo" data-s="${s.id}" data-i="${n.i}" role="button" title="${NK[n.k]}${n.prov ? " – provizorie" : ""}">${noteTag(n)}: ${n.v}${n.prov ? "*" : ""}</span>`;
 }
 function genCount(list) { const f = list.filter(s => s.g === "F").length, b = list.filter(s => s.g === "B").length; return { f, b, u: list.length - f - b }; }
 function genLine(list) { const g = genCount(list); return `${g.f} ${g.f === 1 ? "fată" : "fete"} · ${g.b} ${g.b === 1 ? "băiat" : "băieți"}${g.u ? ` · ${g.u} fără gen` : ""}`; }
@@ -748,9 +819,19 @@ function allBadges(s, iso) {
   let h = scutBadges(s, iso);
   const ib = invBadge(s, iso); if (ib) h += " " + ib;
   if (s.perf && s.perf.on) h += ` <span class="badge b-perf" title="Elev de performanță">⭐</span>`;
-  if ((s.abateri || []).length) h += ` <span class="badge b-ab" title="Abateri disciplinare">⚠️ ${s.abateri.length}</span>`;
+  const ab = abOnly(s); if (ab.length) h += ` <span class="badge b-ab" title="Abateri disciplinare">⚠️ ${ab.length}</span>`;
+  const av = avInMod(s, iso || todayISO()).length; if (av) h += ` <span class="badge b-av" title="Avertismente în ${esc(modName(modOf(iso || todayISO())))}">❕ ${av}</span>`;
   return h;
 }
+
+/* ---------- avertismente (v1.15) ----------
+   s.abateri[] cu tip: "av" = avertisment: observație ușoară, nu afectează NC, nu apare pe fișa printată.
+   Fără câmpul tip = abatere disciplinară (ca până acum). La fiecare al 3-lea avertisment din modul, aplicația propune 🟨. */
+const AV_PRAG = 3;
+function isAv(a) { return a && a.tip === "av"; }
+function abOnly(s) { return (s.abateri || []).filter(a => !isAv(a)); }
+function avOnly(s) { return (s.abateri || []).filter(isAv); }
+function avInMod(s, iso) { const m = modOf(iso); return avOnly(s).filter(a => sameMod(modOf(a.date || iso), m)); }
 
 /* ---------- liste reutilizabile (abateri, măsuri, motive) ---------- */
 function listOf(key) { return key === "sports" ? S.settings.sports : (S.settings.lists[key] = S.settings.lists[key] || []); }
@@ -1090,11 +1171,38 @@ function vClasa(v, cid, mode, lid) {
       ${c.ciclu !== "prep" ? `<a class="btn sec block" href="#/evm/${cid}">📝 Evaluări</a>` : ""}
       ${S.settings.bioOn ? `<a class="btn sec block" href="#/dezv/${cid}">📏 Dezvoltare</a>` : ""}</div>
     <div class="card">
-      <h2>Elevi</h2>
-      ${st.length ? `<ul class="list stu">${st.map((s, i) => studentRow(s, i, curE)).join("")}</ul>`
+      ${stuSortHead(c)}
+      ${st.length ? `<ul class="list stu">${sortStudents(c, st).map((s, i) => studentRow(s, i, curE)).join("")}</ul>`
         : `<div class="empty">Clasa nu are încă elevi.<br><br><button class="btn" data-act="importStudents" data-c="${cid}">👥 Adaugă elevi</button></div>`}
     </div>`;
+  const tb = $(".topbar"); if (tb) document.documentElement.style.setProperty("--tb-h", tb.offsetHeight + "px");
 }
+/* sortarea listei de elevi (doar afișare): S.ui.stuSort[idClasă] = { k: "n" nume | "m" media, d: 1 crescător | -1 descrescător } */
+function stuSortOf(cid) { const x = (S.ui.stuSort || {})[cid]; return x && (x.k === "n" || x.k === "m") ? x : { k: "n", d: 1 }; }
+function sortVal(s) { const a = annualOf(s); if (!a || a.scut) return null; return a.prim ? (QV[a.Q] || QV[a.sug] || null) : a.avg; }
+function sortStudents(c, st) {
+  const o = stuSortOf(c.id), L = st.slice();
+  if (o.k === "m" && c.ciclu !== "prep") {
+    const v = new Map(L.map(s => [s.id, sortVal(s)]));
+    return L.sort((a, b) => { const x = v.get(a.id), y = v.get(b.id); if (x === null && y === null) return a.name.localeCompare(b.name, "ro"); if (x === null) return 1; if (y === null) return -1; return (x - y) * o.d || a.name.localeCompare(b.name, "ro"); });
+  }
+  return L.sort((a, b) => a.name.localeCompare(b.name, "ro") * o.d);
+}
+/* triunghiul de sortare: plin = sortarea activă; vârful în sus = crescător */
+function sortTri(on, up) {
+  return `<svg class="stri" viewBox="0 0 12 10" aria-hidden="true"><path d="${up ? "M6 1 11 9H1z" : "M1 1h10L6 9z"}" ${on ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"'}/></svg>`;
+}
+function stuSortHead(c) {
+  const o = stuSortOf(c.id), m = c.ciclu !== "prep", lab = c.ciclu === "primar" ? "CA" : "MA";
+  return `<div class="stuhd"><button type="button" class="sorth ${o.k === "n" ? "on" : ""}" data-act="stuSort" data-c="${c.id}" data-k="n" title="Sortează după nume">Elevi ${sortTri(o.k === "n", o.k === "n" ? o.d === 1 : true)}</button>
+    ${m ? `<button type="button" class="sorth ${o.k === "m" ? "on" : ""}" data-act="stuSort" data-c="${c.id}" data-k="m" title="Sortează după ${lab === "MA" ? "media anuală" : "calificativul anual"}">${lab} ${sortTri(o.k === "m", o.k === "m" ? o.d === 1 : false)}</button>` : ""}</div>`;
+}
+ACT.stuSort = el => {
+  const cid = el.dataset.c, k = el.dataset.k, o = stuSortOf(cid);
+  S.ui.stuSort = S.ui.stuSort || {};
+  S.ui.stuSort[cid] = o.k === k ? { k, d: -o.d } : { k, d: k === "m" ? -1 : 1 }; // media: întâi de la mare la mic
+  save(); render();
+};
 const ABS_RED = 3; // de la câte absențe eticheta devine roșie
 function currentEval(cid) {
   const c = cls(cid); if (c && c.ciclu === "prep") return null;
@@ -1112,14 +1220,15 @@ function studentPills(s, e) {
       const cc = cardsOfEval(e, s);
       if (cc.length) out.push(`<span class="pill ccount" data-act="cardsInfo" data-s="${s.id}" data-e="${e.id}">${cc.map(c => CARDS[c.k].e).join("")}</span>`);
     } else {
-      out.push(`<span class="pill ${r.F !== null && r.F < 5 ? "p-bad" : r.F !== null ? "p-ok" : ""}" title="Nota finală – ${esc(e.name)}">Nota: ${r.F ?? "–"}</span>`);
+      const g = gradesOf(s);
+      out.push(g.notes.length ? g.notes.map(n => notePill(s, n)).join("") : `<span class="pill" title="Nicio notă încă">NP1: –</span>`);
       out.push(`<span class="pill ${r.C !== null && r.C < 5 ? "p-bad" : ""}" title="Comportament – media orelor din ${esc(e.name)}">C ${r.C !== null ? fmt2(r.C) : "–"}${r.cN ? ` · ${r.cN} ${r.cN === 1 ? "oră" : "ore"}` : ""}</span>`);
       const cc = cardsOfEval(e, s);
       if (cc.length) out.push(`<span class="pill ccount" data-act="cardsInfo" data-s="${s.id}" data-e="${e.id}" title="${esc(cc.map(c => `${roDate(c.date).slice(0, 5)} ${CARDS[c.k].e} ${c.m || "fără motiv"}`).join("\n"))}">${cc.map(c => CARDS[c.k].e).join("")}</span>`);
     }
   }
-  out.push(annualPill(s));
   out.push(`<span class="pill ${at.abs >= ABS_RED ? "p-bad" : at.abs ? "p-warn" : ""}">${at.abs} abs.${at.inv ? ` · ${at.inv} înv.` : ""}</span>`);
+  out.push(annualPill(s)); // ultima, aliniată la dreapta (sub săgeată)
   return out.join("");
 }
 function evalLabel(e, multi) { return multi ? `${e.name} · ` : ""; }
@@ -1134,7 +1243,7 @@ function historyOf(s) {
   });
   const es = evalsOf(s.classId), multi = es.length > 1;
   es.forEach(e => {
-    if (!isPrimE(e)) nlOfEval(e, s).forEach(x => add(x.d, `${esc(evalLabel(e, multi))}⭐ NL – notă la lecție: <b>${fmtN(num(x.v))}</b>`, `#/clasa/${x.l.classId}/ora/${x.l.id}`));
+    if (!isPrimE(e)) nlOfEval(e, s).forEach(x => add(x.d, `${esc(evalLabel(e, multi))}⭐ NB – notă bonus: <b>${fmtN(num(x.v))}</b>${x.m ? ` – ${esc(x.m)}` : ""}`, `#/clasa/${x.l.classId}/ora/${x.l.id}`));
     const d = e.data[s.id]; if (!d) return; const h = `#/eval/${e.id}`;
     if (isPrimE(e)) {
       e.probes.forEach(p => {
@@ -1150,17 +1259,17 @@ function historyOf(s) {
     }
     e.probes.forEach(p => {
       const r = (d.res || {})[p.id]; if (!r) return;
-      const u = p.unit ? ` ${esc(p.unit)}` : "", nm = esc(evalLabel(e, multi)) + "A · " + esc(p.name);
+      const u = p.unit ? ` ${esc(p.unit)}` : "", nm = esc(evalLabel(e, multi)) + "NP · " + esc(p.name);
       if (r.x) { add(r.dx || "", `${nm}: adaptat`, h); return; }
       if (p.mode === "plecare") { if (r.v) add(r.dv, `${nm}: plecare ${esc(r.v)}, ${num(r.g) || 0} depunct. (nota ${fmtN(probeNote(p, r, s.g))})`, h); return; }
       if (p.mode === "direct") { if (num(r.r) !== null) add(r.dr, `${nm}: nota <b>${fmtN(num(r.r))}</b>`, h); return; }
       if (p.initial && num(r.i) !== null) add(r.di, `${nm} inițial: ${fmtN(num(r.i))}${u}`, h);
       if (num(r.r) !== null) { const n = probeNote(p, r, s.g); add(r.dr, `${nm}${p.initial ? " final" : ""}: ${fmtN(num(r.r))}${u}${n !== null ? ` (nota <b>${fmtN(n)}</b>)` : ""}`, h); }
     });
-    bList(d).forEach(x => add(x.d, `${esc(evalLabel(e, multi))}${bLabel(e)}: <b>${fmtN(num(x.v))}</b>`, h));
+    bList(d).forEach(x => { const m = x.m !== undefined ? x.m : "Răspuns oral"; add(x.d, `${esc(evalLabel(e, multi))}NB – notă bonus: <b>${fmtN(num(x.v))}</b>${m ? ` – ${esc(m)}` : ""}`, h); });
     cmList(d).forEach(x => add(x.d, `${esc(evalLabel(e, multi))}C – notă manuală: <b>${fmtN(num(x.v))}</b>`, h));
   });
-  (s.abateri || []).forEach(a => add(a.date, `⚠️ ${esc(a.text)}`, `#/elev/${s.id}`));
+  (s.abateri || []).forEach(a => add(a.date, isAv(a) ? `❕ Avertisment: ${esc(a.text)}` : `⚠️ ${esc(a.text)}`, `#/elev/${s.id}`));
   return Object.keys(days).sort((a, b) => a === "~" ? 1 : b === "~" ? -1 : b.localeCompare(a)).map(k => ({ date: k, ...days[k] }));
 }
 function studentRow(s, i, e) {
@@ -1168,9 +1277,7 @@ function studentRow(s, i, e) {
   const hist = open ? historyOf(s) : null;
   return `<li class="srow" id="sr-${s.id}">
     <div class="srow-h">
-      <span class="nr">${i + 1}</span>
-      <span class="gen ${s.g === "B" || s.g === "F" ? s.g : "U"}" data-act="toggleGen" data-s="${s.id}" title="Apasă ca să schimbi genul">${s.g === "B" || s.g === "F" ? s.g : "?"}</span>
-      <a class="nm" href="#/elev/${s.id}">${esc(s.name)} <span class="right" style="display:inline-flex">${hasScutireAn(s) ? allBadges(s).replace(/<span class="badge b-med"[^>]*>.*?<\/span>/, "") : allBadges(s)}</span></a>
+      <span class="nmw"><a class="nm" href="#/elev/${s.id}">${esc(s.name)}</a> <span class="gen gsm ${s.g === "B" || s.g === "F" ? s.g : "U"}" data-act="toggleGen" data-s="${s.id}" title="Apasă ca să schimbi genul">${s.g === "B" || s.g === "F" ? s.g : "?"}</span> <span style="display:inline-flex">${hasScutireAn(s) ? allBadges(s).replace(/<span class="badge b-med"[^>]*>.*?<\/span>/, "") : allBadges(s)}</span></span>
       <button class="iconbtn arrow ${open ? "on" : ""}" data-act="toggleHist" data-s="${s.id}" aria-label="Istoric" title="Istoric">${open ? "▾" : "▸"}</button>
     </div>
     <div class="pills">${studentPills(s, e)}</div>
@@ -1263,9 +1370,10 @@ function vElev(v, sid) {
   const s = stu(sid); if (!s) return go("#/clase");
   const c = cls(s.classId), at = attendanceOf(s), es = evalsOf(c.id);
   const finals = es.map(e => ({ e, r: studentEval(e, s) }));
-  const nNotes = finals.filter(x => x.r.F !== null).length;
+  const gr = gradesOf(s), nNotes = gr ? gr.notes.length : 0;
   const hadPer = (s.scutiri || []).some(x => x.type === "perioada");
-  const ab = (s.abateri || []).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const ab = abOnly(s).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const avl = avOnly(s).sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   v.innerHTML = `
     ${elevBack && elevBack.sid === s.id ? `<a href="${esc(elevBack.h)}" class="backbtn" aria-label="Înapoi"><b>←</b><span>Lecția</span></a>` : `<a href="#/clasa/${c.id}" class="backbtn" aria-label="Înapoi"><b>←</b><span>${esc(c.name)}</span></a>`}
     <h1>${esc(s.name)}</h1><p class="sub">${esc(c.name)} · ${at.total ? attLine(at) : "prezență 100% · 0 absențe"} ${allBadges(s)}</p>
@@ -1292,8 +1400,9 @@ function vElev(v, sid) {
 
     <div class="card"><h2>📝 Situația la evaluări</h2>
       ${finals.length ? `<ul class="list">${finals.map(({ e, r }) => r.prim ? `<li class="click" data-act="goto" data-h="#/eval/${e.id}"><span class="nm">${esc(e.name)}${e.closed ? ` <span class="badge b-ok">închisă</span>` : ""}<small>${r.scutit ? "scutit medical" : `probe: ${r.pq.map(q => q || "–").join(", ") || "–"}${r.sug ? ` · sugestie ${r.sug}` : ""}`}</small></span>
-          <b style="font-size:1.25rem;color:var(--orange)">${r.scutit ? "–" : (r.Q || "–")}</b></li>` : `<li class="click" data-act="goto" data-h="#/eval/${e.id}"><span class="nm">${esc(e.name)}${e.closed ? ` <span class="badge b-ok">închisă</span>` : ""}<small>${r.scutit ? "scutit medical" : `A ${fmt2(r.A)} · B ${r.B ?? "–"}${r.bN > 1 ? ` (${r.bN} note)` : ""} · C ${fmt2(r.C)}${r.cN ? ` (${r.cN} ore)` : ""}`}</small></span>
-          <b style="font-size:1.25rem;color:var(--orange)">${r.scutit ? "–" : (r.F ?? "–")}</b></li>`).join("")}</ul>` : `<p class="muted small">Nicio evaluare.</p>`}
+          <b style="font-size:1.25rem;color:var(--orange)">${r.scutit ? "–" : (r.Q || "–")}</b></li>` : `<li class="click" data-act="goto" data-h="#/eval/${e.id}"><span class="nm">${esc(e.name)}${e.closed ? ` <span class="badge b-ok">închisă</span>` : ""}<small>${r.scutit ? "scutit medical" : `${e.probes.length} ${e.probes.length === 1 ? "probă" : "probe"}${r.cN ? ` · ${r.cN} ore` : ""}`}</small></span>
+          <span class="pills" style="margin:0;justify-content:flex-end">${r.scutit ? "–" : gr.notes.filter(n => n.e === e).map(n => notePill(s, n)).join("") || `<span class="muted small">fără note</span>`}</span></li>`).join("")}</ul>` : `<p class="muted small">Nicio evaluare.</p>`}
+      ${gr && !gr.scut && gr.notes.length ? `<h3 style="margin:14px 0 6px">Șirul de note</h3><div class="pills" style="margin:0">${gr.notes.map(n => notePill(s, n)).join("")}</div>` : ""}
       ${annualCard(s)}
       ${hadPer && !hasScutireAn(s) && (c.ciclu || "gim") === "gim" && nNotes < 2 ? `<div class="alert warn"><span>⚠️</span><span class="t">Elevul a avut o scutire pe perioadă determinată și are ${nNotes} ${nNotes === 1 ? "notă" : "note"}. Media se încheie doar cu cel puțin 2 note (ROFUIP, art. 112).</span></div>` : ""}
     </div>
@@ -1316,10 +1425,13 @@ function vElev(v, sid) {
         <label class="f" style="margin-top:12px">Observații<textarea data-sf="perfNote" placeholder="ex. rezistență foarte bună, 1500 m">${esc(s.perf.note || "")}</textarea></label></div>` : ""}
     </div>
 
-    <div class="card" id="abCard"><div class="row between"><h2 style="margin:0">⚠️ Abateri disciplinare</h2><button class="btn sm warn" data-act="addAbatere" data-s="${s.id}">+ Adaugă</button></div>
+    <div class="card" id="abCard"><div class="row between"><h2 style="margin:0">⚠️ Abateri și avertismente</h2><button class="btn sm warn" data-act="addAbatere" data-s="${s.id}">+ Adaugă</button></div>
       ${ab.length ? `<ul class="ablist">${ab.map(a => `<li><span class="d">${roDate(a.date)}</span><span class="tx">${esc(a.text)}${a.mas ? `<div class="m">Măsură: ${esc(a.mas)}</div>` : ""}</span>
         <button class="btn ghost sm" data-act="addAbatere" data-s="${s.id}" data-x="${a.id}">Modifică</button></li>`).join("")}</ul>`
         : `<p class="muted small" style="margin-bottom:0">Nicio abatere înregistrată.</p>`}
+      ${avl.length ? `<h3 style="margin:14px 0 6px">❕ Avertismente <span class="muted small" style="font-weight:500">· doar în aplicație, nu apar pe fișa printată</span></h3>
+        <ul class="ablist">${avl.map(a => `<li class="yel"><span class="d">${roDate(a.date)}</span><span class="tx">${esc(a.text)}<div class="m">${esc(modName(modOf(a.date)))}</div></span>
+        <button class="btn ghost sm" data-act="addAbatere" data-s="${s.id}" data-x="${a.id}">Modifică</button></li>`).join("")}</ul>` : ""}
     </div>
 
     <div class="row" style="margin-bottom:20px">
@@ -1400,21 +1512,33 @@ ACT.editScut = el => {
 
 /* abatere: adaugă / modifică */
 ACT.addAbatere = el => {
-  const s = stu(el.dataset.s), old = el.dataset.x ? s.abateri.find(a => a.id === el.dataset.x) : null;
+  const s = stu(el.dataset.s), old = el.dataset.x ? s.abateri.find(a => a.id === el.dataset.x) : null, lid = el.dataset.l || null;
   const withCard = !old && el.dataset.from !== "ora"; // din oră, cartonașul se dă cu butoanele de pe card
-  const d = modal(`⚠️ ${old ? "Modifică abaterea" : "Abatere"} – ${esc(s.name)}`, `
-    <div class="grid2"><label class="f">Data<input type="date" id="abD" value="${esc(old ? old.date : todayISO())}"></label>
+  let tip = old ? (isAv(old) ? "av" : "") : el.dataset.from === "ora" ? "av" : "";
+  const d = modal(`⚠️ ${esc(s.name)}`, `
+    <div class="chips" style="margin:0 0 12px"><button type="button" class="chip" data-tip="av">❕ Avertisment</button><button type="button" class="chip" data-tip="">⚠️ Abatere</button></div>
+    <p class="small muted" id="abHelp" style="margin-top:0"></p>
+    <div class="grid2"><label class="f">Data<input type="date" id="abD" value="${esc(old ? old.date : (lid && lesson(lid) ? lesson(lid).date : todayISO()))}"></label>
     </div>
-    <label class="f">Abaterea <span class="muted" style="font-weight:400">– alege din listă sau scrie</span><textarea id="abT" style="min-height:64px" placeholder="ex. a refuzat sarcina">${esc(old ? old.text : "")}</textarea></label>
-    ${pickerHtml("abateri", "abT")}
-    <label class="f">Măsura luată (opțional)<input id="abM" value="${esc(old ? old.mas : "")}" placeholder="ex. atenționare verbală"></label>
+    <label class="f"><span id="abTl">Abaterea</span> <span class="muted" style="font-weight:400">– alege din listă sau scrie</span><textarea id="abT" style="min-height:64px" placeholder="ex. a refuzat sarcina">${esc(old ? old.text : "")}</textarea></label>
+    <div data-only="av">${pickerHtml("avert", "abT")}</div>
+    <div data-only="ab">${pickerHtml("abateri", "abT")}
+    <label class="f">Măsura luată (opțional)<input id="abM" value="${esc(old ? old.mas || "" : "")}" placeholder="ex. atenționare verbală"></label>
     ${pickerHtml("masuri", "abM")}
     ${withCard ? `<div class="small muted" style="font-weight:600;margin:4px 0 6px">Cartonaș la comportament</div>
     <div class="chips" id="abCards">${[["", "Fără"], ...["y", "o", "r"].map(k => [k, `${CARDS[k].e} ${CARDS[k].l}`])].map(([k, t]) => `<button type="button" class="chip ${k ? "" : "on"}" data-ck="${k}">${t}</button>`).join("")}</div>
-    <div id="abCInfo" class="cdinfo"></div>` : ""}
+    <div id="abCInfo" class="cdinfo"></div>` : ""}</div>
     ${keepHtml("abKeep")}`,
     `${old ? `<button class="btn danger" id="abDel">Șterge</button><span class="grow"></span>` : ""}<button class="btn ghost" data-x>Renunță</button><button class="btn warn" id="abOk">Salvează</button>`,
     d => { bindPicker(d, "abT", true); bindPicker(d, "abM", true); });
+  const drawTip = () => {
+    $$("[data-tip]", d).forEach(b => b.classList.toggle("on", b.dataset.tip === tip));
+    $$("[data-only]", d).forEach(x => { x.style.display = x.dataset.only === (tip ? "av" : "ab") ? "" : "none"; });
+    $("#abTl", d).textContent = tip ? "Motivul" : "Abaterea";
+    $("#abHelp", d).textContent = tip ? `Observație ușoară: nu schimbă nota la comportament și nu apare pe fișa printată. La al ${AV_PRAG}-lea avertisment din modul îți propun un cartonaș galben.` : "Abaterea disciplinară se trece în fișa elevului și pe fișa printată.";
+  };
+  $$("[data-tip]", d).forEach(b => b.onclick = () => { tip = b.dataset.tip; drawTip(); });
+  drawTip();
   let ck = "";
   const drawInfo = () => {
     const box = $("#abCInfo", d); if (!box) return;
@@ -1430,27 +1554,43 @@ ACT.addAbatere = el => {
     $("#abD", d).addEventListener("change", () => { const sel = $("#abL", d); if (sel) sel.remove(); drawInfo(); });
   }
   $("#abOk", d).onclick = () => {
-    const t = $("#abT", d).value.trim(); if (!t) { $("#abT", d).focus(); toast("Scrie sau alege abaterea."); return; }
+    const t = $("#abT", d).value.trim(); if (!t) { $("#abT", d).focus(); toast(tip ? "Scrie sau alege motivul." : "Scrie sau alege abaterea."); return; }
+    if (tip) {
+      const rec = { date: $("#abD", d).value || todayISO(), text: t, tip: "av" };
+      if ($("#abKeep", d).checked) rememberIn("avert", rec.text);
+      if (old) { Object.assign(old, rec); delete old.mas; } else s.abateri.push({ id: uid(), ...rec });
+      save(); d.close();
+      const n = avInMod(s, rec.date).length, mn = modName(modOf(rec.date));
+      if (!old && n % AV_PRAG === 0 && confirmBox(`${s.name} are ${n} avertismente în ${mn}. Îi dai un cartonaș galben?`)) {
+        const r = giveCard(s, rec.date, lid, "y", `${n} avertismente`); render(); if (lid && lesson(lid)) refreshOra(lesson(lid)); toast(r.msg, r.err ? 5000 : 3000); return;
+      }
+      render(); toast(`Avertisment salvat · ${n} în ${mn}`); return;
+    }
     const rec = { date: $("#abD", d).value || todayISO(), text: t, mas: $("#abM", d).value.trim() };
     let msg = "Abaterea a fost salvată.", ms = 2600;
     if (withCard && ck) {
       const p = cardPlan(s, rec.date, $("#abL", d) ? $("#abL", d).value : null);
-      if (p.err) { msg = `Abaterea a fost salvată, fără cartonaș. ${p.err}`; ms = 5000; }
-      else {
-        if (p.create && (freeDayOf(rec.date) || inVacation(rec.date)) && !confirmBox(`${roDate(rec.date)} este ${freeDayOf(rec.date) ? "zi liberă" : "vacanță"}. Creezi totuși lecția și dai cartonașul?`)) return;
-        let l = p.l;
-        if (p.create) { l = { id: uid(), classId: s.classId, evalId: null, date: rec.date, absent: {}, c: {}, motiv: {}, cards: {}, nl: {}, v: 2, ok: true }; syncLessonEval(l); S.lessons.push(l); }
-        l.cards = l.cards || {};
-        (l.cards[s.id] = l.cards[s.id] || []).push({ k: ck, m: t, t: "" });
-        msg = `Abaterea și cartonașul ${CARDS[ck].l} au fost salvate${p.create ? " (lecția a fost creată din orar)" : ""}.`; ms = 3500;
-      }
+      if (!p.err && p.create && (freeDayOf(rec.date) || inVacation(rec.date)) && !confirmBox(`${roDate(rec.date)} este ${freeDayOf(rec.date) ? "zi liberă" : "vacanță"}. Creezi totuși lecția și dai cartonașul?`)) return;
+      const r = giveCard(s, rec.date, $("#abL", d) ? $("#abL", d).value : null, ck, t);
+      msg = r.err ? `Abaterea a fost salvată, fără cartonaș. ${r.err}` : `Abaterea și ${r.msg.charAt(0).toLowerCase() + r.msg.slice(1)}`; ms = r.err ? 5000 : 3500;
     }
     if ($("#abKeep", d).checked) { rememberIn("abateri", rec.text); rememberIn("masuri", rec.mas); }
-    if (old) Object.assign(old, rec); else s.abateri.push({ id: uid(), ...rec });
+    if (old) { Object.assign(old, rec); delete old.tip; } else s.abateri.push({ id: uid(), ...rec });
     save(); d.close(); render(); toast(msg, ms);
   };
-  if (old) $("#abDel", d).onclick = () => { if (!confirmBox("Ștergi această abatere?")) return; s.abateri = s.abateri.filter(a => a !== old); save(); d.close(); render(); };
+  if (old) $("#abDel", d).onclick = () => { if (!confirmBox(isAv(old) ? "Ștergi acest avertisment?" : "Ștergi această abatere?")) return; s.abateri = s.abateri.filter(a => a !== old); save(); d.close(); render(); };
 };
+/* dă un cartonaș la ora din data respectivă (o creează din orar, dacă trebuie) → { msg } sau { err } */
+function giveCard(s, date, lid, k, m) {
+  const p = cardPlan(s, date, lid);
+  if (p.err) return { err: p.err, msg: `Cartonașul nu a fost dat. ${p.err}` };
+  let l = p.l;
+  if (p.create) { l = { id: uid(), classId: s.classId, evalId: null, date, absent: {}, c: {}, motiv: {}, cards: {}, nl: {}, v: 2, ok: true }; syncLessonEval(l); S.lessons.push(l); }
+  l.cards = l.cards || {};
+  (l.cards[s.id] = l.cards[s.id] || []).push({ k, m, t: l.date === todayISO() ? nowHM() : "" });
+  save();
+  return { msg: `Cartonașul ${CARDS[k].l} a fost dat${p.create ? " (lecția a fost creată din orar)" : ""}.` };
+}
 
 /* cartonaș dat din fișa elevului, după oră: unde ajunge
    → { l, ls } lecția existentă (ls = toate lecțiile din ziua aceea), { create: true } lecție nouă din orar, sau { err } */
@@ -1509,13 +1649,14 @@ function renderLesson(v, c, lid) {
   const fd = freeDayOf(l.date);
   v.innerHTML = `
     <a href="#/clasa/${cid}" class="backbtn" aria-label="Înapoi" data-act="lessonDone" data-l="${l.id}"><b>←</b><span>${esc(c.name)}</span></a>
-    <div class="row between"><h1>Lecția – ${esc(c.name)}</h1><span class="row">${tipBtn("lectie", c.id + "|" + l.id)}${c.ciclu === "prep" ? `<span class="badge b-ok">${roDate(l.date)}</span>` : e ? `<span class="badge b-ok" title="${esc(e.name)} – după data lecției">${roDate(l.date)} · ${typeof e.mod === "number" ? "M " + ROMAN[e.mod] : esc(e.name)}</span>` : `<a class="badge b-ok" href="#/setari" style="text-decoration:none" title="${hasMods(c.year) ? "Data nu cade în niciun modul" : "Completează structura anului în Setări"}">${roDate(l.date)} · fără modul</a>`}</span></div>
-    <div class="card"><div class="grid2">
-      <label class="f">Data<input type="date" id="lDate" value="${l.date}"></label>
-</div>
+    <div class="row between"><h1>Lecția – ${esc(c.name)}</h1><span class="row">${tipBtn("lectie", c.id + "|" + l.id)}<button type="button" class="badge b-ok ldbtn" id="lDateBtn" aria-expanded="false" title="Schimbă data lecției">${roDate(l.date)}${c.ciclu === "prep" ? "" : ` · ${e ? (typeof e.mod === "number" ? "M " + ROMAN[e.mod] : esc(e.name)) : "fără modul"}`} ▾</button></span></div>
+    <div class="card" id="lDateBox" style="display:none"><div class="grid2">
+      <label class="f">Data lecției<input type="date" id="lDate" value="${l.date}"></label>
+</div>${c.ciclu !== "prep" && !e ? `<p class="small muted" style="margin:0">${hasMods(c.year) ? "Data nu cade în niciun modul." : `Completează structura anului în <a href="#/setari">Setări</a>.`}</p>` : ""}</div>
+    ${fd || locked ? `<div class="card">` : ""}
       ${fd ? `<div class="alert warn"><span>🎈</span><span class="t">${roDate(l.date)} este zi liberă${fd.name ? `: ${esc(fd.name)}` : ""}.</span></div>` : ""}
       ${locked ? `<div class="alert warn"><span>🔒</span><span class="t">Evaluarea „${esc(e.name)}” este închisă. Cartonașele nu se mai pot modifica, doar prezența.</span></div>` : ""}
-    </div>
+    ${fd || locked ? `</div>` : ""}
     <div class="scards">${st.map(s => oraCard(s, l, e, locked)).join("")}</div>
     <div class="stickybar row between">
       <span>${oraStats(st, l, e)}</span>
@@ -1523,6 +1664,7 @@ function renderLesson(v, c, lid) {
       <button class="btn sm ghost" data-act="deleteLesson" data-l="${l.id}">🗑</button>
       <a class="btn sm" href="#/clasa/${cid}" data-act="lessonDone" data-l="${l.id}">Gata</a></span>
     </div>`;
+  $("#lDateBtn").onclick = () => { const b = $("#lDateBox"), open = b.style.display === "none"; b.style.display = open ? "" : "none"; $("#lDateBtn").setAttribute("aria-expanded", open); if (open) $("#lDate").focus(); };
   $("#lDate").onchange = ev2 => {
     if (!ev2.target.value) return;
     const before = l.evalId;
@@ -1537,7 +1679,7 @@ function oraCard(s, l, e, locked) {
   if (!gim) e = e || { none: true }; // la primar și pregătitoare cartonașele se dau și fără modul
   return `<div class="scard ${abs ? "abs" : ""}" id="sc-${s.id}">
     <div class="hd"><span class="nm">${esc(s.name)} ${allBadges(s, l.date).replace('<span class="badge b-ab"', `<span class="badge b-ab click" data-act="gotoAb" data-s="${s.id}" role="button"`)}</span>
-      <button class="iconbtn" style="min-width:36px;min-height:36px" data-act="addAbatere" data-from="ora" data-s="${s.id}" title="Abatere">⚠️</button>
+      ${e && !scut && !abs ? "" : `<button class="iconbtn tri" style="min-width:40px;min-height:40px;border:0;background:transparent" data-act="addAbatere" data-from="ora" data-l="${l.id}" data-s="${s.id}" title="Avertisment sau abatere" aria-label="Avertisment sau abatere">${TRI_SVG}</button>`}
       <button class="absbtn ${att === "a" ? "on" : ""}" data-act="setAtt" data-v="a" data-l="${l.id}" data-s="${s.id}">Absent</button>
       <button class="absbtn inv ${att === "i" ? "on" : ""}" data-act="setAtt" data-v="i" data-l="${l.id}" data-s="${s.id}">Învoit</button></div>
     ${sc && sc.type === "partial" && sc.obs ? `<div class="obs"><b class="medx-txt">✚</b> ${esc(sc.obs)}</div>` : ""}
@@ -1560,7 +1702,7 @@ function refreshOra(l) {
 ACT.setAtt = el => {
   const l = lesson(el.dataset.l), id = el.dataset.s, v = el.dataset.v; l.motiv = l.motiv || {};
   if (attOf(l, id) === v) { delete l.absent[id]; delete l.motiv[id]; save(); refreshOra(l); return; }
-  if ((lessonCards(l, id).length || lessonNL(l, id).length) && !confirmBox(`${stu(id).name} are cartonașe sau ⭐ NL la această oră. Dacă îl treci ${v === "i" ? "învoit" : "absent"}, acestea se șterg. Continui?`)) return;
+  if ((lessonCards(l, id).length || lessonNL(l, id).length) && !confirmBox(`${stu(id).name} are cartonașe sau ⭐ NB la această oră. Dacă îl treci ${v === "i" ? "învoit" : "absent"}, acestea se șterg. Continui?`)) return;
   if (l.cards) delete l.cards[id];
   if (l.nl) delete l.nl[id];
   if (v === "i") { askMotiv(l, id); return; }
@@ -1617,12 +1759,12 @@ function vEvaluari(v, cid) {
   v.innerHTML = `<h1>Evaluări</h1><p class="sub">Alege clasa</p>
     ${chips}
     <div class="row between" style="margin-bottom:10px"><h2 style="margin:0">${esc(cc.name)} <span class="muted small" style="font-weight:500">· ${CICLU[cc.ciclu || "gim"].s}</span></h2><span class="row"><a class="btn" href="#/anual/${cid}">📊 Situația anuală</a><button class="btn sec" data-act="newEval" data-c="${cid}">+ Evaluare</button></span></div>
-    ${es.length ? `<div class="classcards">${es.map(e => { const done = st.filter(s => { const r = studentEval(e, s); return (prim ? r.Q : r.F) !== null && (prim ? r.Q : r.F) !== undefined || r.scutit; }).length;
+    ${es.length ? `<div class="classcards">${es.map(e => { const done = st.filter(s => { const r = studentEval(e, s); return r.scutit || (prim ? r.Q !== null && r.Q !== undefined : evalNotes(e, s, r).length > 0); }).length;
       const act = mi !== null && e.mod === mi;
       return `<div class="classcard" data-act="goto" data-h="#/eval/${e.id}" style="${act ? "border-color:var(--green);border-width:2px" : ""}"><div class="row between"><span class="t">${esc(e.name)}</span><span class="row">${act ? `<span class="badge b-ok">● modul activ</span>` : ""}${e.closed ? `<span class="badge b-ok">🔒 închisă</span>` : `<span class="badge b-scut">deschisă</span>`}</span></div>
         ${typeof e.mod === "number" ? `<div class="muted small">${modRangeText(cc.year, e.mod)}</div>` : ""}
         <div class="muted small" style="margin-top:4px">${e.probes.map(p => esc(p.name)).join(", ") || "fără probe motrice"}</div>
-        <div class="row" style="margin-top:8px;flex-wrap:nowrap"><div class="bar grow"><i style="width:${st.length ? 100 * done / st.length : 0}%"></i></div><span class="small muted">${done}/${st.length} ${prim ? "calificative" : "note"}</span></div></div>`; }).join("")}</div>`
+        <div class="row" style="margin-top:8px;flex-wrap:nowrap"><div class="bar grow"><i style="width:${st.length ? 100 * done / st.length : 0}%"></i></div><span class="small muted">${done}/${st.length} ${prim ? "calificative" : "elevi cu note"}</span></div></div>`; }).join("")}</div>`
       : `<div class="card empty">Nicio evaluare pentru această clasă.</div>`}`;
 }
 ACT.newEval = el => {
@@ -1646,40 +1788,39 @@ function probeCols(p) { return p.mode === "direct" ? 1 : p.mode === "plecare" ? 
 function vEval(v, eid) {
   const e = ev(eid); if (!e) return go("#/evaluari");
   if (isPrimE(e)) return vEvalQ(v, e);
-  const c = cls(e.classId), st = studentsOf(c.id), w = effW(e), P = e.probes;
+  const c = cls(e.classId), st = studentsOf(c.id), P = e.probes;
   const o = evalOpts(e), { showA, useB, useC, useA } = o, view = evView(), VP = o.VP, compact = o.compact;
   S.ui.lastClass = c.id;
   v.innerHTML = `
     <a href="#/evaluari/${c.id}" class="backbtn" aria-label="Înapoi"><b>←</b><span>Evaluări ${esc(c.name)}</span></a>
     ${evalNavHtml(e)}
     <h1>${esc(c.name)} · ${esc(e.name)} ${e.closed ? `<span class="badge b-ok" style="font-size:.8rem;vertical-align:middle">🔒 închisă</span>` : ""} ${tipBtn("eval", c.id)}</h1>
-    <p class="sub">Nota finală = ${formulaText(w)}${e.weights ? " (formulă proprie)" : ""} · ${P.length ? P.map(p => esc(p.name)).join(", ") : "fără probe motrice"}</p>
+    <p class="sub">Fiecare probă = o notă (NP) · NB = note bonus · NC = comportament · ${P.length ? P.map(p => esc(p.name)).join(", ") : "fără probe motrice"}</p>
     <div class="row" style="margin-bottom:12px">
       <a class="btn" href="#/rapid/${e.id}">⚡ Introducere rapidă</a>
       <button class="btn sec" data-act="probes" data-e="${e.id}" ${e.closed ? "disabled" : ""}>🏃 Probe</button>
-      <button class="btn sec" data-act="formula" data-e="${e.id}" ${e.closed ? "disabled" : ""}>⚖️ Formula</button>
+      ${e.ncAw ? `<span class="badge b-ok" style="font-size:.9rem;padding:8px 12px" title="Nota la comportament e fixată">☑ NC acordată ${roDate(e.ncAw.d).slice(0, 5)}</span><button class="btn ghost sm" data-act="unawardNC" data-e="${e.id}" ${e.closed ? "disabled" : ""}>Anulează</button>` : `<button class="btn sec" data-act="awardNC" data-e="${e.id}" ${e.closed ? "disabled" : ""} title="Fixează nota la comportament cu data de azi">☐ Acordă NC</button>`}
       ${e.closed ? `<button class="btn ghost" data-act="reopenEval" data-e="${e.id}">🔓 Redeschide</button>` : `<button class="btn ghost" data-act="closeEval" data-e="${e.id}">🔒 Închide evaluarea</button>`}
       <span class="grow"></span>
-      ${useB ? `<button class="btn sec" data-act="bType" data-e="${e.id}" ${e.closed ? "disabled" : ""} title="Cum verifici cunoștințele la acest modul">${e.bType === "scris" ? "✍️" : "🗣️"} ${bLabel(e)}</button>` : ""}
       <span class="chips"><button class="chip ${view === "cards" ? "on" : ""}" data-act="evView" data-v="cards">🗂️ Carduri</button><button class="chip ${view === "table" ? "on" : ""}" data-act="evView" data-v="table">▦ Tabel</button></span>
       <button class="btn ghost sm" data-act="printEval" data-e="${e.id}">🖨️ Printează</button>
       <button class="btn ghost sm" data-act="csvEval" data-e="${e.id}">📊 Excel</button>
       <button class="btn ghost sm" data-act="renameEval" data-e="${e.id}">✏️</button>
       <button class="btn danger sm" data-act="deleteEval" data-e="${e.id}">🗑</button>
     </div>
-    ${e.closed ? `<div class="alert"><span>🔒</span><span class="t">Evaluarea este închisă: notele sunt fixate și nu se mai schimbă, chiar dacă modifici formula sau probele. O poți redeschide oricând.</span></div>` : ""}
-    ${useA && P.length + (o.hasNL ? 1 : 0) > 1 ? `<label class="psel">Proba A<select id="evPsel"><option value="all">Toate probele</option>${P.map(p => `<option value="${p.id}" ${VP.length === 1 && VP[0] === p ? "selected" : ""}>${esc(p.name)}</option>`).join("")}${o.hasNL ? `<option value="nl" ${o.selNL ? "selected" : ""}>⭐ NL – note la lecție</option>` : ""}</select></label>` : ""}
+    ${e.closed ? `<div class="alert"><span>🔒</span><span class="t">Evaluarea este închisă: notele nu se mai pot modifica, iar nota la comportament (NC) rămâne cea de la închidere. O poți redeschide oricând.</span></div>` : ""}
+    ${useA && P.length + (o.hasNL ? 1 : 0) > 1 ? `<label class="psel">Proba<select id="evPsel"><option value="all">Toate probele</option>${P.map(p => `<option value="${p.id}" ${VP.length === 1 && VP[0] === p ? "selected" : ""}>${esc(p.name)}</option>`).join("")}${o.hasNL ? `<option value="nl" ${o.selNL ? "selected" : ""}>⭐ NL – note la lecție</option>` : ""}</select></label>` : ""}
     ${st.length && view === "cards" ? `<div class="ecards" id="evT">${st.map(s => evalCard(e, s, o)).join("")}</div>` : st.length ? `<div class="card scroll-x" style="padding:0"><table class="t ${compact ? "compact" : ""}" id="evT">
       <thead><tr>
         <th rowspan="2">Nr.</th><th rowspan="2" class="stick">Nume și prenume</th>
-        ${useA && compact && (VP.length || o.showNL) ? `<th rowspan="2" class="grp gA">A · ${o.selNL ? "⭐ NL" : VP.length === 1 ? esc(VP[0].name) : "probe"}</th>` : ""}
-        ${useA && !compact ? VP.map(p => `<th colspan="${probeCols(p)}" class="grp gA">A · ${esc(p.name)}${p.unit && p.mode === "barem" ? ` <span class="muted">(${esc(p.unit)})</span>` : ""}${p.optional ? ` <span class="muted">· opțională</span>` : ""}</th>`).join("") : ""}
+        ${useA && compact && (VP.length || o.showNL) ? `<th rowspan="2" class="grp gA">NP · ${VP.length === 1 ? esc(VP[0].name) : "probe"}</th>` : ""}
+        ${useA && !compact ? VP.map(p => `<th colspan="${probeCols(p)}" class="grp gA">NP · ${esc(p.name)}${p.unit && p.mode === "barem" ? ` <span class="muted">(${esc(p.unit)})</span>` : ""}${p.optional ? ` <span class="muted">· opțională</span>` : ""}</th>`).join("") : ""}
         ${useA && !compact && o.showNL ? `<th rowspan="2" class="grp gA">A · ⭐ NL<br><span class="muted">note la lecție</span></th>` : ""}
         ${useA && showA ? `<th rowspan="2" class="grp gA">Nota A</th>` : ""}
-        ${useA && !P.length ? `<th rowspan="2" class="grp gA">A<br><span class="muted">fără probe</span></th>` : ""}
-        ${useB ? `<th rowspan="2" class="grp gB">${bLabel(e)}<br><span class="muted">media rotunjită</span></th>` : ""}
-        ${useC ? `<th rowspan="2" class="grp gC">C<br><span class="muted">ore + note manuale</span></th>` : ""}
-        <th rowspan="2">Media</th><th rowspan="2">Nota</th>
+        ${useA && !P.length ? `<th rowspan="2" class="grp gA">NP<br><span class="muted">fără probe</span></th>` : ""}
+        ${useB ? `<th rowspan="2" class="grp gB">NB<br><span class="muted">note bonus</span></th>` : ""}
+        ${useC ? `<th rowspan="2" class="grp gC">NC<br><span class="muted">${e.ncAw ? `acordată ${roDate(e.ncAw.d).slice(0, 5)}` : "ore + note manuale · neacordată"}</span></th>` : ""}
+        <th rowspan="2">Note în catalog</th>
       </tr><tr>
         ${useA && !compact ? VP.map(p => p.mode === "direct" ? `<th class="gA">Nota</th>` : p.mode === "plecare" ? `<th class="gA">Plecare</th><th class="gA">Depunct.</th><th class="gA">Nota</th>`
           : (p.initial ? `<th class="gA">Inițial</th><th class="gA">Final</th><th class="gA">Progres</th>` : `<th class="gA">Rezultat</th>`) + `<th class="gA">Nota</th>`).join("") : ""}
@@ -1712,17 +1853,15 @@ function narrowEval() { return window.innerWidth < 700; }
 let lastNarrow = narrowEval();
 window.addEventListener("resize", () => { const n = narrowEval(); if (n === lastNarrow) return; lastNarrow = n; if (/^#\/eval\//.test(location.hash) && !document.activeElement.matches("input,select")) render(); });
 /* ce componente are evaluarea (după formulă) */
+/* v1.15: probele (NP), NB și NC apar mereu; nu mai există formulă, Nota A sau nota finală pe evaluare */
 function evalOpts(e) {
-  const w = effW(e), P = e.probes, hasNL = evalHasNL(e), selNL = hasNL && (S.ui.evProbe || {})[e.id] === "nl";
-  return { useA: num(w.A) > 0, useB: num(w.B) > 0, useC: num(w.C) > 0, showA: P.length > 1 || P.some(p => p.optional) || hasNL, VP: selNL ? [] : visProbes(e), compact: narrowEval(),
-    hasNL, selNL, showNL: hasNL && (selNL || visProbes(e) === e.probes) };
+  return { useA: true, useB: true, useC: true, showA: false, VP: visProbes(e), compact: narrowEval(), hasNL: false, selNL: false, showNL: false };
 }
 /* Carduri sau Tabel: alegerea se ține minte; implicit carduri pe telefon, tabel pe ecran lat */
 function evView() { return S.ui.evView === "cards" || S.ui.evView === "table" ? S.ui.evView : (window.innerWidth < 700 ? "cards" : "table"); }
 ACT.evView = el => { S.ui.evView = el.dataset.v; save(); render(); };
-ACT.bType = el => { const e = ev(el.dataset.e); if (e.closed) return; e.bType = e.bType === "scris" ? "oral" : "scris"; save(); render(); toast(`La acest modul: ${bLabel(e)}`); };
-/* un elev = un card: probele A una sub alta, apoi A, B, C și nota */
-/* o probă A cu căsuțele ei, una sub alta (cls: "erow" pe carduri, "apb" în tabelul îngust) */
+/* un elev = un card: probele (NP) una sub alta, apoi NB, NC și notele în catalog */
+/* o probă cu căsuțele ei, una sub alta (cls: "erow" pe carduri, "apb" în tabelul îngust) */
 function probeBlock(e, s, p, cls, prefix) {
   const d = e.data[s.id] || { res: {}, bs: [] }, dis = hasScutireAn(s) || e.closed ? "disabled" : "", r = (d.res || {})[p.id] || {};
   const inp = (f, val, lab) => `<label class="ein">${lab}<input class="n" data-f="${f}" data-p="${p.id}" value="${esc(val)}" inputmode="decimal" ${dis} ${r.x ? "disabled" : ""}></label>`;
@@ -1733,27 +1872,22 @@ function probeBlock(e, s, p, cls, prefix) {
   return `<div class="${cls}"><div class="enm">${prefix}${esc(p.name)}${p.unit && p.mode === "barem" ? ` <span class="muted small">(${esc(p.unit)})</span>` : ""}${p.optional ? ` <span class="muted small">· opțională</span>` : ""}</div>
     <div class="eins">${ins}<span class="ein" ${p.mode === "direct" ? 'style="display:none"' : ""}>nota<span class="v nt" data-o="pn-${p.id}"></span></span></div></div>`;
 }
-/* ⭐ NL în evaluare: doar bulinuțele (notele se dau din Lecție) */
-function nlBlock(cls, prefix) {
-  return `<div class="${cls}"><div class="enm">${prefix}⭐ NL <span class="muted small">· note la lecție</span></div><div class="eins"><span class="bchips" data-o="NL"></span></div></div>`;
-}
 function evalCard(e, s, o) {
   const scut = hasScutireAn(s), dis = scut || e.closed ? "disabled" : "";
-  const rows = o.useA ? o.VP.map(p => probeBlock(e, s, p, "erow", "A · ")).join("") + (o.showNL ? nlBlock("erow", "A · ") : "") : "";
+  const rows = o.VP.map(p => probeBlock(e, s, p, "erow", "NP · ")).join("");
   return `<div class="ecard ${scut ? "off" : ""}" data-sid="${s.id}">
     <div class="hd"><span class="nm"><a href="#/elev/${s.id}" style="color:inherit;text-decoration:none">${esc(s.name)}</a> <span class="gen ${s.g === "B" || s.g === "F" ? s.g : "U"}" style="width:22px;height:22px;font-size:.72rem" data-act="toggleGenEval" data-s="${s.id}">${s.g === "B" || s.g === "F" ? s.g : "?"}</span></span>${scutBadges(s)}</div>
     ${rows}
-    ${o.useA && o.showA ? `<div class="erow etot"><span>Nota A</span><span data-o="A"></span></div>` : ""}
-    ${o.useB ? `<div class="erow"><div class="enm">${bLabel(e)}</div><div class="eins" data-o="Bi"><span class="bchips"></span><input class="n bnew" data-f="bnew" placeholder="+ notă" inputmode="decimal" ${dis}></div></div>` : ""}
-    ${o.useC ? `<div class="erow"><div class="etot"><span>C · comportament</span><span data-o="C"></span></div><div class="eins" data-o="Ci" style="margin-top:6px"><span class="bchips"></span><input class="n bnew" data-f="cnew" placeholder="+ notă" inputmode="decimal" ${dis}></div></div>` : ""}
-    <div class="efin"><span>Media <span data-o="M"></span></span><span>Nota <span class="fin" data-o="F"></span></span></div>
+    <div class="erow"><div class="enm">NB · note bonus</div><div class="eins" data-o="Bi"><span class="bchips"></span><button class="btn sm sec" data-act="addNBe" data-e="${e.id}" data-s="${s.id}" ${dis}>+ NB</button></div></div>
+    <div class="erow"><div class="etot"><span>NC · comportament</span><span data-o="C"></span></div><div class="eins" data-o="Ci" style="margin-top:6px"><span class="bchips"></span><input class="n bnew" data-f="cnew" placeholder="+ notă" inputmode="decimal" ${dis}></div></div>
+    <div class="efin"><span>Note în catalog</span><span class="pills" style="margin:0;justify-content:flex-end" data-o="N"></span></div>
   </div>`;
 }
 function evalRow(e, s, i, o) {
   const d = e.data[s.id] || { res: {}, bs: [] }, scut = hasScutireAn(s), dis = scut || e.closed ? "disabled" : "", part = hasPartial(s);
   return `<tr data-sid="${s.id}" class="${scut ? "off" : ""}">
     <td>${i + 1}</td><td class="stick"><a href="#/elev/${s.id}" style="color:inherit;text-decoration:none"><b>${esc(s.name)}</b></a> <span class="gen ${s.g === "B" || s.g === "F" ? s.g : "U"}" style="width:22px;height:22px;font-size:.72rem" data-act="toggleGenEval" data-s="${s.id}">${s.g === "B" || s.g === "F" ? s.g : "?"}</span><br>${scutBadges(s)}</td>
-    ${o.useA && o.compact && (o.VP.length || o.showNL) ? `<td class="aprobes">${o.VP.map(p => probeBlock(e, s, p, "apb", "")).join("")}${o.showNL ? nlBlock("apb", "") : ""}</td>` : ""}
+    ${o.compact && o.VP.length ? `<td class="aprobes">${o.VP.map(p => probeBlock(e, s, p, "apb", "")).join("")}</td>` : ""}
     ${o.useA && !o.compact ? o.VP.map(p => { const r = (d.res || {})[p.id] || {}, x = r.x ? "disabled" : "";
       const xb = part && !p.optional ? `<button class="xbtn ${r.x ? "on" : ""}" data-act="toggleX" data-e="${e.id}" data-s="${s.id}" data-p="${p.id}" ${dis}>${r.x ? "adaptat ✓" : "adaptat?"}</button>` : "";
       if (p.mode === "direct") return `<td><input class="n" data-f="r" data-p="${p.id}" value="${esc(r.r)}" inputmode="decimal" ${dis} ${x}>${xb}</td>`;
@@ -1763,12 +1897,10 @@ function evalRow(e, s, i, o) {
         `<td><input class="n" data-f="r" data-p="${p.id}" value="${esc(r.r)}" inputmode="decimal" ${dis} ${x}></td>` +
         (p.initial ? `<td data-o="pp-${p.id}"></td>` : "") + `<td class="calc" data-o="pn-${p.id}"></td>`;
     }).join("") : ""}
-    ${o.useA && !o.compact && o.showNL ? `<td><span class="bchips" data-o="NL"></span></td>` : ""}
-    ${o.useA && o.showA ? `<td class="calc" data-o="A"></td>` : ""}
-    ${o.useA && !e.probes.length ? `<td></td>` : ""}
-    ${o.useB ? `<td data-o="Bi"><span class="bchips"></span><br><input class="n bnew" data-f="bnew" placeholder="+" inputmode="decimal" ${dis}></td>` : ""}
-    ${o.useC ? `<td data-o="Ci"><span class="cval" data-o="C"></span><span class="bchips"></span><br><input class="n bnew" data-f="cnew" placeholder="+" inputmode="decimal" ${dis}></td>` : ""}
-    <td class="calc" data-o="M"></td><td class="fin" data-o="F"></td>
+    ${!e.probes.length ? `<td></td>` : ""}
+    <td data-o="Bi"><span class="bchips"></span><br><button class="btn sm sec" style="margin-top:4px" data-act="addNBe" data-e="${e.id}" data-s="${s.id}" ${dis}>+ NB</button></td>
+    <td data-o="Ci"><span class="cval" data-o="C"></span><span class="bchips"></span><br><input class="n bnew" data-f="cnew" placeholder="+" inputmode="decimal" ${dis}></td>
+    <td data-o="N" style="min-width:120px"></td>
   </tr>`;
 }
 function updEvalRow(e, s) {
@@ -1791,33 +1923,29 @@ function updEvalRow(e, s) {
       pn.innerHTML = h + xb;
     }
   });
-  const a = tr.querySelector('[data-o="A"]'); if (a) a.textContent = r.scutit ? "–" : fmt2(r.A).replace("–", "");
   const bi = tr.querySelector('[data-o="Bi"]');
-  if (bi) { const bc = $(".bchips", bi); if (bc) bc.innerHTML = r.scutit ? "–" : noteChips(e, s, e.closed, "b"); }
-  const nl = tr.querySelector('[data-o="NL"]'); if (nl) nl.innerHTML = r.scutit ? "–" : nlChips(r);
+  if (bi) { const bc = $(".bchips", bi); if (bc) bc.innerHTML = nbChips(e, s, e.closed); }
   const ci = tr.querySelector('[data-o="Ci"]'); if (ci) { const cc = $(".bchips", ci); if (cc) cc.innerHTML = r.scutit ? "" : noteChips(e, s, e.closed, "c"); }
   const c = tr.querySelector('[data-o="C"]'); if (c) c.innerHTML = r.scutit ? "–" : `<b>${r.C ?? "–"}</b>${r.cN ? ` <span class="muted small">ore ${fmt2(r.cOre)} (${r.cN})</span>` : ""}`;
-  tr.querySelector('[data-o="M"]').textContent = r.scutit ? "–" : (r.M === null ? "" : fmt2(r.M));
-  const f = tr.querySelector('[data-o="F"]');
-  if (r.scutit) { f.innerHTML = `<span class="small" style="color:var(--blue);white-space:nowrap">scutit medical</span>`; f.classList.remove("low"); }
-  else { f.textContent = r.F === null ? "" : r.F; f.classList.toggle("low", r.F !== null && r.F < 5); }
+  const f = tr.querySelector('[data-o="N"]');
+  if (r.scutit) f.innerHTML = `<span class="small" style="color:var(--blue);white-space:nowrap">scutit medical</span>`;
+  else { const g = gradesOf(s), ns = g ? g.notes.filter(n => n.e === e) : []; f.innerHTML = ns.length ? `<span class="pills" style="margin:0">${ns.map(n => notePill(s, n)).join("")}</span>` : `<span class="muted small">–</span>`; }
 }
 function updEvalFoot(e, o) {
   const foot = $("#evFoot"); if (!foot) return;
   const st = studentsOf(e.classId), R = st.map(s => studentEval(e, s)).filter(r => !r.scutit);
   let h = `<td></td><td class="stick" style="background:var(--card2)">Media clasei</td>`;
-  if (o.useA && o.compact && (o.VP.length || o.showNL)) h += "<td></td>";
-  if (o.useA && !o.compact) e.probes.forEach((p, i) => {
+  if (o.compact && o.VP.length) h += "<td></td>";
+  if (!o.compact) e.probes.forEach((p, i) => {
     if (!o.VP.includes(p)) return;
     const m = fmt2(mean(R.map(r => r.pn[i])));
     h += "<td></td>".repeat(probeCols(p) - 1) + `<td>${m}</td>`;
   });
-  if (o.useA && !o.compact && o.showNL) h += `<td>${fmt2(mean(R.map(r => r.NL)))}</td>`;
-  if (o.useA && o.showA) h += `<td>${fmt2(mean(R.map(r => r.A)))}</td>`;
-  if (o.useA && !e.probes.length) h += "<td></td>";
-  if (o.useB) h += `<td>${fmt2(mean(R.map(r => r.B)))}</td>`;
-  if (o.useC) h += `<td>${fmt2(mean(R.map(r => r.C)))}</td>`;
-  h += `<td>${fmt2(mean(R.map(r => r.M)))}</td><td>${fmt2(mean(R.map(r => r.F)))}</td>`;
+  if (!e.probes.length) h += "<td></td>";
+  const st2 = st.filter(s => !hasScutireAn(s)), all = [].concat(...st2.map(s => evalNotes(e, s)));
+  h += `<td>${fmt2(mean(all.filter(n => n.k === "NB").map(n => n.v)))}</td>`;
+  h += `<td>${fmt2(mean(R.map(r => r.C)))}</td>`;
+  h += `<td title="Media tuturor notelor din această evaluare">${fmt2(mean(all.map(n => n.v)))}</td>`;
   foot.innerHTML = h;
 }
 function stamp(obj, key, val) { if (val === "" || val === null || val === undefined) delete obj[key]; else obj[key] = todayISO(); }
@@ -1831,7 +1959,7 @@ function bindEvalTable(e) {
   const P = e.probes, o = evalOpts(e);
   $$("#evT [data-f]").forEach(el => {
     const row = el.closest("[data-sid]"), s = stu(row.dataset.sid), f = el.dataset.f, p = P.find(x => x.id === el.dataset.p);
-    if (f === "bnew" || f === "cnew") { // notă B / C nouă: se adaugă la Enter sau când ieși din căsuță
+    if (f === "bnew" || f === "cnew") { // notă C manuală nouă (NB se pune cu butonul „+ NB”): se adaugă la Enter sau când ieși din căsuță
       const commit = () => { const v = el.value.trim(); if (v === "") { el.classList.remove("bad"); return; } if (!validVal("b", v)) { el.classList.add("bad"); return; } el.value = ""; el.classList.remove("bad"); addNote(e, s, f[0], v); };
       el.addEventListener("input", () => { const v = el.value.trim(); el.classList.toggle("bad", v !== "" && !validVal("b", v)); });
       el.addEventListener("change", commit);
@@ -1866,45 +1994,11 @@ ACT.deleteEval = el => {
 ACT.closeEval = el => {
   const e = ev(el.dataset.e), st = studentsOf(e.classId);
   const prim = isPrimE(e);
-  const missing = st.filter(s => { const r = studentEval(e, s); return !r.scutit && (prim ? !r.Q : r.F === null); });
-  if (!confirmBox(`Închizi evaluarea „${e.name}”? ${prim ? "Calificativele se fixează" : "Notele se fixează"} și nu se mai schimbă.${missing.length ? `\n\nAtenție: ${missing.length} elevi nu au încă ${prim ? "calificativ final" : "notă finală"}.` : ""}`)) return;
+  const missing = st.filter(s => { const r = studentEval(e, s); return !r.scutit && (prim ? !r.Q : !evalNotes(e, s, r).length); });
+  if (!confirmBox(`Închizi evaluarea „${e.name}”? ${prim ? "Calificativele se fixează" : "Nota la comportament (NC) se fixează, iar notele nu se mai pot modifica"}.${missing.length ? `\n\nAtenție: ${missing.length} elevi nu au încă ${prim ? "calificativ final" : "nicio notă la această evaluare"}.` : ""}`)) return;
   closeEvalSnap(e); save(); render(); toast("Evaluarea a fost închisă.");
 };
-ACT.reopenEval = el => { const e = ev(el.dataset.e); if (!confirmBox("Redeschizi evaluarea? Notele se vor recalcula după formula și probele actuale.")) return; e.closed = false; e.snap = null; save(); render(); };
-
-/* formula pe evaluare */
-function weightsEditor(w, idp) {
-  return `<div class="grid3">${[["A", "Probe motrice"], ["B", "Cunoștințe (oral / scris)"], ["C", "Comportament / fair-play"]].map(([k, l]) =>
-    `<label class="f">${k} · ${l}<input type="number" min="0" step="0.5" id="${idp}${k}" value="${esc(w[k])}"></label>`).join("")}</div>
-    <div class="alert"><span>🧮</span><span class="t" id="${idp}Prev"></span></div>
-    <p class="small muted">Pondere 0 = componenta nu intră în calcul. Scutiții medical pe tot anul nu sunt notați.</p>`;
-}
-function bindWeights(root, idp, onChange) {
-  const read = () => ({ A: num($("#" + idp + "A", root).value) ?? 0, B: num($("#" + idp + "B", root).value) ?? 0, C: num($("#" + idp + "C", root).value) ?? 0 });
-  const upd = () => {
-    const w = read(), ex = calcFinalM(7, 9, 10, w);
-    $("#" + idp + "Prev", root).innerHTML = `Nota finală = <b>${formulaText(w)}</b>${(num(w.B) || 0) > 0 ? `<br><span class="small">B = media notelor B, rotunjită. Elevul fără note B are media din A și C.</span>` : ""}<br><span class="small">Exemplu: A = 7, B = 9, C = 10 → ${ex === null ? "–" : `${fmt2(ex)} → nota ${roundNote(ex)}`}</span>`;
-    if (onChange) onChange(w);
-  };
-  ["A", "B", "C"].forEach(k => $("#" + idp + k, root).addEventListener("input", upd)); upd();
-  return read;
-}
-ACT.formula = el => {
-  const e = ev(el.dataset.e), own = !!e.weights, w = e.weights || S.settings.weights;
-  const d = modal("Formula notei – " + esc(e.name), `
-    <div class="radio"><label><input type="radio" name="fm" value="def" ${!own ? "checked" : ""}> Formula din Setări: <b>${formulaText(S.settings.weights)}</b></label>
-    <label><input type="radio" name="fm" value="own" ${own ? "checked" : ""}> Formulă proprie doar pentru această evaluare</label></div>
-    <div id="fmOwn">${weightsEditor(w, "fw")}</div>`,
-    `<button class="btn ghost" data-x>Renunță</button><button class="btn" id="fmOk">Salvează</button>`);
-  const read = bindWeights(d, "fw");
-  const upd = () => { $("#fmOwn", d).style.display = $("input[name=fm]:checked", d).value === "own" ? "" : "none"; };
-  $$("input[name=fm]", d).forEach(r => r.onchange = upd); upd();
-  $("#fmOk", d).onclick = () => {
-    if ($("input[name=fm]:checked", d).value === "own") { const nw = read(); if (!(nw.A + nw.B + nw.C > 0)) { toast("Cel puțin o pondere trebuie să fie mai mare decât 0."); return; } e.weights = nw; }
-    else e.weights = null;
-    save(); d.close(); render();
-  };
-};
+ACT.reopenEval = el => { const e = ev(el.dataset.e); if (!confirmBox("Redeschizi evaluarea? Notele se vor recalcula după probele și lecțiile actuale.")) return; e.closed = false; e.snap = null; save(); render(); };
 
 /* probe */
 ACT.probes = el => openProbes(ev(el.dataset.e));
@@ -1912,7 +2006,7 @@ function openProbes(e, lib = false) {
   if (!lib && isPrimE(e)) return openProbesQ(e);
   const d = modal(lib ? "📚 Biblioteca mea de probe" : "Probe motrice – " + esc(e.name), lib
     ? `<p class="small muted" style="margin-top:0">Probele de aici le adaugi în orice evaluare, cu „📚 Din bibliotecă”. Ce modifici aici nu schimbă probele deja puse în evaluări.</p><div id="pList"></div>`
-    : `<p class="small muted" style="margin-top:0">Nota A = media probelor. Probele <b>opționale</b> (ex. cele adaptate pentru scutiții parțial) intră în calcul doar la elevii care au rezultat.</p><div id="pList"></div>`,
+    : `<p class="small muted" style="margin-top:0">Fiecare probă dă o notă separată (NP). Probele <b>opționale</b> (ex. cele adaptate pentru scutiții parțial) dau notă doar elevilor care au rezultat.</p><div id="pList"></div>`,
     `<button class="btn sec" id="pLib">📚 ${lib ? "Din probele incluse" : "Din bibliotecă"}</button><button class="btn sec" id="pAdd">+ Probă nouă</button><span class="grow"></span><button class="btn" data-x>Gata</button>`);
   d._onClose = () => render();
   const draw = () => {
@@ -1969,15 +2063,15 @@ function openProbes(e, lib = false) {
 function vRapid(v, eid, field) {
   const e = ev(eid); if (!e) return go("#/evaluari");
   if (isPrimE(e)) return vRapidQ(v, e, field);
-  const c = cls(e.classId), st = studentsOf(c.id), w = effW(e);
+  const c = cls(e.classId), st = studentsOf(c.id);
   const fields = [];
-  if (num(w.A) > 0) e.probes.forEach(p => {
-    if (p.mode === "barem" && p.initial) fields.push({ k: p.id + ":i", l: `A · ${p.name} – inițial`, p, f: "i" });
-    if (p.mode === "plecare") fields.push({ k: p.id + ":v", l: `A · ${p.name}`, p, f: "v" });
-    else fields.push({ k: p.id + ":r", l: `A · ${p.name}${p.mode === "barem" && p.initial ? " – final" : ""}`, p, f: "r" });
+  e.probes.forEach(p => {
+    if (p.mode === "barem" && p.initial) fields.push({ k: p.id + ":i", l: `NP · ${p.name} – inițial`, p, f: "i" });
+    if (p.mode === "plecare") fields.push({ k: p.id + ":v", l: `NP · ${p.name}`, p, f: "v" });
+    else fields.push({ k: p.id + ":r", l: `NP · ${p.name}${p.mode === "barem" && p.initial ? " – final" : ""}`, p, f: "r" });
   });
-  if (num(w.B) > 0) fields.push({ k: "b", l: bLabel(e), f: "b" });
-  if (num(w.C) > 0) fields.push({ k: "c", l: "C – note manuale", f: "c" });
+  fields.push({ k: "b", l: "NB – note bonus", f: "b" });
+  fields.push({ k: "c", l: "NC – note C manuale", f: "c" });
   if (!fields.length) { v.innerHTML = `<a href="#/eval/${e.id}" class="backbtn" aria-label="Înapoi"><b>←</b><span>${esc(e.name)}</span></a><div class="card empty">Evaluarea nu are probe sau test de completat.</div>`; return; }
   const cur = fields.find(x => x.k === decodeURIComponent(field || "")) || fields[0];
   const p = cur.p;
@@ -1994,14 +2088,14 @@ function rapidCard(e, s, cur) {
   const res = p ? ((d.res || {})[p.id] || {}) : {};
   const r = studentEval(e, s);
   const xk = cur.f === "b" || cur.f === "c" ? cur.f : "";
-  const noteNow = p ? (scut ? null : probeNote(p, res, s.g)) : xk === "c" ? r.C : r.B;
+  const noteNow = p ? (scut ? null : probeNote(p, res, s.g)) : xk === "c" ? r.C : null;
   const sc = scutireAt(s, todayISO());
   let input;
   if (scut) input = `<div class="small muted">Scutit medical – fără notă</div>`;
   else if (p && res.x) input = `<div class="row small"><span class="badge b-part">adaptat</span> proba nu se aplică acestui elev <button class="xbtn on" data-rx ${dis ? "disabled" : ""} style="margin:0">anulează</button></div>`;
   else if (p && p.mode === "plecare") input = `<div class="row"><span class="small muted">Plecare:</span>${(p.variants || []).map(vv => `<button class="chip ${String(res.v) === String(vv.v) ? "on" : ""}" data-rv="${vv.v}" ${dis ? "disabled" : ""}>${vv.v}</button>`).join("")}
       <span class="small muted" style="margin-left:6px">Depunctări:</span><button class="iconbtn" data-rg="-1" ${dis ? "disabled" : ""}>−</button><b style="min-width:20px;text-align:center">${num(res.g) || 0}</b><button class="iconbtn" data-rg="1" ${dis ? "disabled" : ""}>+</button></div>`;
-  else if (xk) input = `${xk === "c" ? `<div class="small muted" style="margin-bottom:4px">${r.cN ? `ore: ${fmt2(r.cOre)} (${r.cN})` : "fără ore notate"}</div>` : ""}<div class="bchips" style="justify-content:flex-start;margin-bottom:6px">${noteChips(e, s, dis, xk)}</div><input class="bigin" data-rin inputmode="decimal" value="" ${dis ? "disabled" : ""} placeholder="notă nouă (1–10), apoi Enter">`;
+  else if (xk) input = `${xk === "c" ? `<div class="small muted" style="margin-bottom:4px">${r.cN ? `ore: ${fmt2(r.cOre)} (${r.cN})` : "fără ore notate"}</div>` : ""}<div class="bchips" style="justify-content:flex-start;margin-bottom:6px">${noteChips(e, s, dis, xk)}</div><input class="bigin" data-rin inputmode="decimal" value="" ${dis ? "disabled" : ""} placeholder="${xk === "b" ? "notă bonus (1–10), apoi Enter" : "notă nouă (1–10), apoi Enter"}">`;
   else input = `<input class="bigin" data-rin inputmode="decimal" value="${esc(res[cur.f])}" ${dis ? "disabled" : ""} placeholder="${p && p.unit ? esc(p.unit) : ""}">`;
   const showNote = cur.f !== "i";
   return `<div class="scard" data-sid="${s.id}" ${xk ? `data-k="${xk}"` : ""}>
@@ -2120,13 +2214,9 @@ function vSetari(v) {
       <ul class="list">${S.schools.map(x => `<li><span class="nm">${esc(x.name)}<small>${S.classes.filter(c => c.schoolId === x.id).length} clase</small></span>
         <button class="btn ghost sm" data-act="renameSchool" data-x="${x.id}">✏️</button><button class="btn danger sm" data-act="deleteSchool" data-x="${x.id}">🗑</button></li>`).join("")}</ul></div>
 
-    <div class="card"><h2>Formula notei (implicită)</h2>
-      <p class="small muted" style="margin-top:0">Fiecare evaluare o folosește, dacă nu are o formulă proprie. Evaluările închise nu se schimbă.</p>
-      ${weightsEditor(st.weights, "sw")}</div>
-
     <div class="card"><h2>Liste din care alegi</h2>
       <p class="small muted" style="margin-top:0">Apar ca butoane când adaugi o abatere, o măsură, o învoire sau sporturile unui elev.</p>
-      ${["abateri", "masuri", "motive", "sports", "rezultate", "bioExtra"].map(k => `<h3>${LIST_TITLES[k]}</h3>
+      ${["abateri", "avert", "masuri", "motive", "bonus", "sports", "rezultate", "bioExtra"].map(k => `<h3>${LIST_TITLES[k]}</h3>
       <div class="chips" style="margin-bottom:8px">${listOf(k).map((x, i) => `<span class="chip">${esc(x)} <button class="iconbtn" style="min-width:22px;min-height:22px;font-size:.7rem;border:0" data-act="delItem" data-k="${k}" data-i="${i}" aria-label="Șterge">✕</button></span>`).join("") || `<span class="muted small">lista e goală</span>`}</div>
       <div class="row" style="margin-bottom:6px"><input class="inp grow" id="new-${k}" placeholder="adaugă în listă" style="width:auto"><button class="btn sm" data-act="addItem" data-k="${k}">Adaugă</button></div>`).join("")}
     </div>
@@ -2156,7 +2246,6 @@ function vSetari(v) {
   $("#stBio").onchange = e => { st.bioOn = e.target.checked; save(); };
   $("#stInv").onchange = e => { st.invOn = e.target.checked; if (st.invOn && !listOf("motive").some(isInvMotiv)) listOf("motive").push(INV_MOTIV); save(); };
   bindYearMods(v);
-  bindWeights(v, "sw", w => { if (w.A + w.B + w.C > 0) { st.weights = w; save(); } });
   showStorage($("#stSize", v));
 }
 ACT.addSchool = () => addSchoolDialog();
@@ -2265,41 +2354,35 @@ function printHeader(title, line2) {
 }
 ACT.printEval = el => {
   if (isPrimE(ev(el.dataset.e))) return printEvalQ(ev(el.dataset.e));
-  const e = ev(el.dataset.e), c = cls(e.classId), st = studentsOf(c.id), w = effW(e), P = e.probes;
-  const useA = num(w.A) > 0, useB = num(w.B) > 0, useC = num(w.C) > 0, showA = P.length > 1 || P.some(p => p.optional);
-  let h = printHeader(`Catalog EFS – Educație fizică și sport – ${esc(c.name)} – ${esc(e.name)}`, `${esc(school(c.schoolId)?.name || "")} · ${c.year} · Profesor: ${esc(S.settings.profesor || "")} · Nota finală = ${formulaText(w)} · ${new Date().toLocaleDateString("ro-RO")}${e.closed ? " · evaluare închisă" : ""}`);
+  const e = ev(el.dataset.e), c = cls(e.classId), st = studentsOf(c.id), P = e.probes;
+  let h = printHeader(`Catalog EFS – Educație fizică și sport – ${esc(c.name)} – ${esc(e.name)}`, `${esc(school(c.schoolId)?.name || "")} · ${c.year} · Profesor: ${esc(S.settings.profesor || "")} · NP = probă motrică, NB = notă bonus, NC = comportament · ${new Date().toLocaleDateString("ro-RO")}${e.closed ? " · evaluare închisă" : ""}`);
   h += `<table><thead><tr><th>Nr.</th><th class="l">Nume și prenume</th>`;
-  if (useA) P.forEach(p => { h += p.mode === "barem" ? `${p.initial ? `<th>A · ${esc(p.name)} – inițial</th>` : ""}<th>A · ${esc(p.name)}${p.initial ? " – final" : ""}${p.unit ? ` (${esc(p.unit)})` : ""}</th><th>Nota</th>` : p.mode === "plecare" ? `<th>A · ${esc(p.name)} – plecare / depunct.</th><th>Nota</th>` : `<th>A · ${esc(p.name)} – nota</th>`; });
-  const hasNL = evalHasNL(e);
-  if (useA && hasNL) h += `<th>A · ⭐ NL</th>`;
-  if (useA && (showA || hasNL)) h += `<th>Nota A</th>`;
-  if (useB) h += `<th>${bLabel(e)}</th>`;
-  if (useC) h += `<th>C (ore + note manuale)</th>`;
-  h += `<th>Media</th><th>Nota finală</th></tr></thead><tbody>`;
+  P.forEach(p => { h += p.mode === "barem" ? `${p.initial ? `<th>${esc(p.name)} – inițial</th>` : ""}<th>${esc(p.name)}${p.initial ? " – final" : ""}${p.unit ? ` (${esc(p.unit)})` : ""}</th><th>NP</th>` : p.mode === "plecare" ? `<th>${esc(p.name)} – plecare / depunct.</th><th>NP</th>` : `<th>${esc(p.name)} – NP</th>`; });
+  h += `<th class="l">NB – note bonus</th><th>NC (ore + note manuale)</th><th class="l">Note în catalog</th></tr></thead><tbody>`;
   st.forEach((s, i) => {
-    const r = studentEval(e, s), d = e.data[s.id] || { res: {}, bs: [] };
+    const r = studentEval(e, s), d = e.data[s.id] || { res: {}, bs: [] }, g = gradesOf(s), ns = g ? g.notes.filter(n => n.e === e) : [];
     h += `<tr><td>${i + 1}</td><td class="l">${esc(s.name)}</td>`;
-    if (useA) P.forEach((p, j) => { const x = (d.res || {})[p.id] || {};
-      const nt = r.scutit ? "–" : x.x ? "adaptat" : fmtN(r.pn[j]);
+    P.forEach((p, j) => { const x = (d.res || {})[p.id] || {};
+      const nt = r.scutit ? "–" : x.x ? "adaptat" : r.pn[j] === null ? "" : roundNote(r.pn[j]);
       if (p.mode === "barem") h += `${p.initial ? `<td>${esc(x.i || "")}</td>` : ""}<td>${esc(x.r || "")}</td><td>${nt}</td>`;
       else if (p.mode === "plecare") h += `<td>${x.v ? `${esc(x.v)} / ${esc(x.g || 0)}` : ""}</td><td>${nt}</td>`;
       else h += `<td>${nt}</td>`; });
-    if (useA && hasNL) h += `<td>${r.scutit ? "–" : `${r.nlL.map(x => fmtN(num(x.v))).join(", ")}${r.nlL.length > 1 ? ` → <b>${r.NL}</b>` : ""}`}</td>`;
-    if (useA && (showA || hasNL)) h += `<td>${r.scutit ? "–" : fmt2(r.A).replace("–", "")}</td>`;
-    if (useB) h += `<td>${r.scutit ? "–" : `${r.bL.map(x => fmtN(num(x.v))).join(", ")}${r.bN > 1 ? ` → <b>${r.B}</b>` : ""}`}</td>`;
-    if (useC) h += `<td>${r.scutit ? "–" : `${r.cN ? `ore ${fmt2(r.cOre)} (${r.cN})` : ""}${r.cmL.length ? ` + ${r.cmL.map(x => fmtN(num(x.v))).join(", ")}` : ""}${r.C !== null ? ` → <b>${r.C}</b>` : ""}`}</td>`;
-    h += `<td>${r.scutit ? "–" : (r.M === null ? "" : fmt2(r.M))}</td><td><b>${r.scutit ? "scutit medical" : (r.F ?? "")}</b></td></tr>`;
+    h += `<td class="l">${r.scutit ? "–" : ns.filter(n => n.k === "NB").map(n => `${n.v}${n.m ? ` (${esc(n.m)})` : ""}`).join(", ")}</td>`;
+    h += `<td>${r.scutit ? "–" : `${r.cN ? `ore ${fmt2(r.cOre)} (${r.cN})` : ""}${r.cmL.length ? ` + ${r.cmL.map(x => fmtN(num(x.v))).join(", ")}` : ""}${r.C !== null ? ` → <b>${r.C}</b>` : ""}`}</td>`;
+    h += `<td class="l"><b>${r.scutit ? "scutit medical" : ns.map(n => `${noteTag(n)}: ${n.v}${n.prov ? "*" : ""}`).join(", ")}</b></td></tr>`;
   });
-  h += `</tbody></table><p style="margin-top:30px">Profesor: ${esc(S.settings.profesor || "____________________")} &nbsp;&nbsp;&nbsp; Semnătura: ____________________</p>`;
+  h += `</tbody></table><p style="font-size:10px">* NC provizorie: neacordată încă.</p><p style="margin-top:30px">Profesor: ${esc(S.settings.profesor || "____________________")} &nbsp;&nbsp;&nbsp; Semnătura: ____________________</p>`;
   doPrint(h, true);
 };
 ACT.printStudent = el => {
   const s = stu(el.dataset.s), c = cls(s.classId), at = attendanceOf(s), es = evalsOf(c.id);
-  const ab = (s.abateri || []).slice().sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+  const ab = abOnly(s).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
   let h = printHeader(`Fișa elevului – Educație fizică și sport`, `<b>Elev:</b> ${esc(s.name)} &nbsp; <b>Clasa:</b> ${esc(c.name)} &nbsp; <b>Școala:</b> ${esc(school(c.schoolId)?.name || "")} &nbsp; <b>An școlar:</b> ${c.year} &nbsp; <b>Data:</b> ${new Date().toLocaleDateString("ro-RO")}`);
   h += `<p><b>Prezență:</b> ${at.abs || at.inv ? `${at.abs} ${at.abs === 1 ? "absență" : "absențe"}, ${at.inv} ${at.inv === 1 ? "învoire" : "învoiri"}` : "nicio absență"}</p>`;
   if (c.ciclu === "primar") h += `<h3>Evaluări</h3><table><thead><tr><th class="l">Evaluare</th><th class="l">Probe</th><th>Calificativ</th></tr></thead><tbody>${es.map(e => { const r = studentEval(e, s); return `<tr><td class="l">${esc(e.name)}</td><td class="l">${r.scutit ? "–" : e.probes.map((p, j) => `${esc(p.name)}: ${r.pq[j] || "–"}`).join("; ")}</td><td><b>${r.scutit ? "scutit medical" : (r.Q || "–")}</b></td></tr>`; }).join("") || `<tr><td colspan="3">–</td></tr>`}</tbody></table>`;
-  else if (c.ciclu !== "prep") h += `<h3>Evaluări</h3><table><thead><tr><th class="l">Evaluare</th><th>A</th><th>B</th><th>C</th><th>Nota</th></tr></thead><tbody>${es.map(e => { const r = studentEval(e, s); return `<tr><td class="l">${esc(e.name)}</td><td>${r.scutit ? "–" : fmt2(r.A)}</td><td>${r.scutit ? "–" : (r.B ?? "–")}</td><td>${r.scutit ? "–" : fmt2(r.C)}</td><td><b>${r.scutit ? "scutit medical" : (r.F ?? "–")}</b></td></tr>`; }).join("") || `<tr><td colspan="5">–</td></tr>`}</tbody></table>`;
+  else if (c.ciclu !== "prep") { const g = gradesOf(s);
+    h += `<h3>Note</h3>${g.scut ? "<p>Scutit medical tot anul – fără note și fără medie.</p>" : `<table><thead><tr><th>Nr.</th><th>Nota</th><th class="l">Tip</th><th>Data</th><th class="l">Detalii</th><th class="l">Evaluarea</th></tr></thead><tbody>${g.notes.map(n => `<tr><td>${noteTag(n)}</td><td><b>${n.v}${n.prov ? "*" : ""}</b></td><td class="l">${NK[n.k]}</td><td>${n.d ? roDate(n.d) : ""}</td><td class="l">${n.k === "NP" ? esc(n.p.name) : n.k === "NB" ? esc(n.m || "") : `${n.r.cN} ore${n.r.cmL.length ? ` + ${n.r.cmL.length} note manuale` : ""}`}</td><td class="l">${esc(n.e.name)}</td></tr>`).join("") || `<tr><td colspan="6">Nicio notă.</td></tr>`}</tbody></table>
+      <p><b>Media anuală (MA):</b> ${g.avg === null ? "–" : fmt2(g.avg) + (g.prov ? " (provizorie)" : "")}</p>`}`; }
   if ((s.scutiri || []).length) h += `<h3>Scutiri medicale</h3><table><thead><tr><th class="l">Tip</th><th>Perioada</th><th>Document</th><th class="l">Observații</th></tr></thead><tbody>${s.scutiri.map(x => `<tr><td class="l">${SCUT_LABEL[x.type]}</td><td>${x.type === "an" ? "tot anul" : `${roDate(x.from)} – ${roDate(x.to)}`}</td><td>${esc(x.docNr || "")}${x.docDate ? ` / ${roDate(x.docDate)}` : ""}</td><td class="l">${esc(x.obs || "")}</td></tr>`).join("")}</tbody></table>`;
   { const ls = S.lessons.filter(l => l.classId === s.classId && attOf(l, s.id)).sort((a, b) => a.date.localeCompare(b.date));
     if (ls.length) h += `<h3>Absențe și învoiri</h3><table><thead><tr><th>Data</th><th class="l">Situația</th></tr></thead><tbody>${ls.map(l => `<tr><td>${roDate(l.date)}</td><td class="l">${attOf(l, s.id) === "i" ? `Învoit${(l.motiv || {})[s.id] ? ` – ${esc((l.motiv || {})[s.id])}` : ""}` : "Absent"}</td></tr>`).join("")}</tbody></table>`; }
@@ -2311,28 +2394,24 @@ ACT.printStudent = el => {
 };
 ACT.csvEval = el => {
   if (isPrimE(ev(el.dataset.e))) return csvEvalQ(ev(el.dataset.e));
-  const e = ev(el.dataset.e), c = cls(e.classId), st = studentsOf(c.id), w = effW(e), P = e.probes;
-  const useA = num(w.A) > 0, useB = num(w.B) > 0, useC = num(w.C) > 0;
+  const e = ev(el.dataset.e), c = cls(e.classId), st = studentsOf(c.id), P = e.probes;
   const head = ["Nr", "Nume", "Gen", "Scutit"];
-  if (useA) P.forEach(p => { const u = p.unit ? ` (${p.unit})` : "";
-    if (p.mode === "barem") { if (p.initial) head.push(`${p.name} inițial${u}`); head.push(`${p.name} final${u}`); head.push(`${p.name} - nota`); }
-    else if (p.mode === "plecare") { head.push(`${p.name} - plecare`, `${p.name} - depunctări`, `${p.name} - nota`); }
-    else head.push(`${p.name} - nota`); });
-  const hasNL = evalHasNL(e);
-  if (useA && hasNL) head.push("NL - note la lecție", "NL - media rotunjită");
-  if (useA) head.push("Nota A"); if (useB) head.push(`${bLabel(e)} - note`, `${bLabel(e)} - media rotunjită`); if (useC) head.push("C - media orelor", "C - nr. ore", "C - note manuale", "C - final (rotunjit)");
-  head.push("Media", "Nota finală");
+  P.forEach(p => { const u = p.unit ? ` (${p.unit})` : "";
+    if (p.mode === "barem") { if (p.initial) head.push(`${p.name} inițial${u}`); head.push(`${p.name} final${u}`); head.push(`${p.name} - NP`); }
+    else if (p.mode === "plecare") { head.push(`${p.name} - plecare`, `${p.name} - depunctări`, `${p.name} - NP`); }
+    else head.push(`${p.name} - NP`); });
+  head.push("NB - note bonus", "NB - motive", "NC - media orelor", "NC - nr. ore", "NC - note manuale", "NC", "NC provizorie", "Note în catalog");
   const q = v => { v = v === null || v === undefined ? "" : String(v); return /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
   const dc = v => String(v ?? "").replace(".", ",");
   const rows = st.map((s, i) => { const r = studentEval(e, s), d = e.data[s.id] || { res: {}, bs: [] }, row = [i + 1, s.name, s.g === "U" ? "" : s.g, r.scutit ? "da" : ""];
-    if (useA) P.forEach((p, j) => { const x = (d.res || {})[p.id] || {}, nt = r.scutit ? "" : x.x ? "adaptat" : fmtN(r.pn[j]);
+    const g = gradesOf(s), ns = g ? g.notes.filter(n => n.e === e) : [], nb = ns.filter(n => n.k === "NB"), nc = ns.find(n => n.k === "NC");
+    P.forEach((p, j) => { const x = (d.res || {})[p.id] || {}, nt = r.scutit ? "" : x.x ? "adaptat" : r.pn[j] === null ? "" : roundNote(r.pn[j]);
       if (p.mode === "barem") { if (p.initial) row.push(dc(x.i)); row.push(dc(x.r)); row.push(nt); }
       else if (p.mode === "plecare") row.push(dc(x.v), dc(x.g), nt); else row.push(nt); });
-    if (useA && hasNL) row.push(r.scutit ? "" : r.nlL.map(x => fmtN(num(x.v))).join(" "), r.scutit ? "" : (r.NL ?? ""));
-    if (useA) row.push(r.scutit ? "" : fmtN(r.A)); if (useB) row.push(r.scutit ? "" : r.bL.map(x => fmtN(num(x.v))).join(" "), r.scutit ? "" : (r.B ?? "")); if (useC) row.push(r.scutit ? "" : fmtN(r.cOre), r.cN, r.scutit ? "" : r.cmL.map(x => fmtN(num(x.v))).join(" "), r.scutit ? "" : (r.C ?? ""));
-    row.push(r.scutit ? "" : fmtN(r.M), r.scutit ? "scutit medical" : (r.F ?? ""));
+    row.push(nb.map(n => n.v).join(" "), nb.map(n => n.m || "-").join(" | "), r.scutit ? "" : fmtN(r.cOre), r.cN, r.scutit ? "" : r.cmL.map(x => fmtN(num(x.v))).join(" "), r.scutit ? "" : (r.C ?? ""), nc ? (nc.prov ? "da" : "nu") : "",
+      r.scutit ? "scutit medical" : ns.map(n => `${noteTag(n)} ${n.v}`).join(", "));
     return row; });
-  download(new Blob(["﻿" + [head, ...rows].map(r => r.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }), `catalog-EFS-${c.name.replace(/\s+/g, "_")}-${e.name.replace(/\s+/g, "_")}.csv`);
+  download(new Blob(["\ufeff" + [head, ...rows].map(r => r.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }), `catalog-EFS-${c.name.replace(/\s+/g, "_")}-${e.name.replace(/\s+/g, "_")}.csv`);
 };
 
 /* ===================== INSTALARE CA APLICAȚIE ===================== */
@@ -2941,11 +3020,16 @@ function cardsAll(s) {
   S.lessons.filter(l => l.classId === s.classId).forEach(l => lessonCards(l, s.id).forEach(c => out.push({ ...c, date: l.date, l })));
   return out.sort((a, b) => a.date.localeCompare(b.date) || (a.t || "").localeCompare(b.t || ""));
 }
+/* steluța mică albastră a notelor bonus (NB) */
+const NB_STAR = `<svg class="nbs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="#3B9EFF"/></svg>`;
+/* ⚠ avertisment / abatere, în rândul cartonașelor */
+function avBtn(s, l) { return `<button class="cbtn c-av" data-act="addAbatere" data-from="ora" data-l="${l.id}" data-s="${s.id}" aria-label="Avertisment sau abatere" title="Avertisment sau abatere">${TRI_SVG}<span>Avert.</span></button>`; }
+const TRI_SVG = `<svg class="cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 22.5 21H1.5z" fill="none" stroke="#FFC400" stroke-width="2.2" stroke-linejoin="round"/><path d="M12 9.5v5" stroke="#FFC400" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.6" r="1.3" fill="#FFC400"/></svg>`;
 function cardsUI(s, l, g, locked, showC = true) {
   const cards = lessonCards(l, s.id), old = num(l.c[s.id]), dis = locked ? "disabled" : "";
   const nls = showC ? ((l.nl || {})[s.id] || []) : [];
-  return `<div class="cardbtns">${["y", "o", "r"].map(k => `<button class="cbtn c-${k}" ${dis} data-act="addCard" data-k="${k}" data-l="${l.id}" data-s="${s.id}" aria-label="Cartonaș ${CARDS[k].l}">${CARDS[k].e}${showC ? ` ${CARDS[k].v}` : ""}</button>`).join("")}${showC ? `<button class="cbtn c-nl" ${dis} data-act="addNL" data-l="${l.id}" data-s="${s.id}" aria-label="Notă la lecție" title="⭐ NL – notă la lecție">⭐</button><span class="cnote click" data-act="cardsInfo" data-e="${l.evalId}" data-s="${s.id}" role="button" title="Cartonașele din modul și media la C">C<b>${g ?? "–"}</b></span>` : ""}</div>
-    ${cards.length || old !== null || nls.length ? `<div class="cardlist">${nls.map((x, i) => `<span class="cchip nl">⭐ NL <b>${fmtN(num(x.v))}</b>${x.t ? ` <small>${esc(x.t)}</small>` : ""}<button class="cx" data-act="delNL" data-i="${i}" data-l="${l.id}" data-s="${s.id}" ${dis} aria-label="Șterge NL">✕</button></span>`).join("")}${old !== null ? `<span class="cchip">notă veche ${LEGACY_CARD[old] ? CARDS[LEGACY_CARD[old]].e : ""} <b>${fmtN(old)}</b><button class="cx" data-act="delOldC" data-l="${l.id}" data-s="${s.id}" ${dis} aria-label="Șterge nota veche">✕</button></span>` : ""}${cards.map((c, i) => `<span class="cchip">${CARDS[c.k].e}${c.t ? ` <small>${esc(c.t)}</small>` : ""} ${c.m ? esc(c.m) : `<small>fără motiv</small>`}<button class="cx" data-act="delCard" data-i="${i}" data-l="${l.id}" data-s="${s.id}" ${dis} aria-label="Scoate cartonașul">✕</button></span>`).join("")}</div>` : ""}`;
+  return `<div class="cardbtns">${["y", "o", "r"].map(k => `<button class="cbtn c-${k} ${cards.some(c => c.k === k) ? "has" : ""}" ${dis} data-act="addCard" data-k="${k}" data-l="${l.id}" data-s="${s.id}" aria-label="Cartonaș ${CARDS[k].l}" title="Cartonaș ${CARDS[k].l}"><i class="cd ${k}"></i>${showC ? `<span>${CARDS[k].v}</span>` : ""}</button>`).join("")}${showC ? `<button class="cbtn c-nl" ${dis} data-act="addNL" data-l="${l.id}" data-s="${s.id}" aria-label="Notă bonus" title="⭐ NB – notă bonus"><svg class="cs" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5L2.5 9.3l6.6-.8z" fill="none" stroke="#3B9EFF" stroke-width="2.2" stroke-linejoin="round"/></svg><span>NB</span></button>${avBtn(s, l)}<span class="cnote click" data-act="cardsInfo" data-e="${l.evalId}" data-s="${s.id}" role="button" title="Cartonașele din modul și media la C">C<b>${g ?? "–"}</b></span>` : ""}${showC ? "" : avBtn(s, l)}</div>
+    ${cards.length || old !== null || nls.length ? `<div class="cardlist">${nls.map((x, i) => `<span class="cchip nl">${NB_STAR} NB <b>${fmtN(num(x.v))}</b>${x.t ? ` <small>${esc(x.t)}</small>` : ""}${x.m ? ` ${esc(x.m)}` : ""}<button class="cx" data-act="delNL" data-i="${i}" data-l="${l.id}" data-s="${s.id}" ${dis} aria-label="Șterge NB">✕</button></span>`).join("")}${old !== null ? `<span class="cchip">notă veche ${LEGACY_CARD[old] ? CARDS[LEGACY_CARD[old]].e : ""} <b>${fmtN(old)}</b><button class="cx" data-act="delOldC" data-l="${l.id}" data-s="${s.id}" ${dis} aria-label="Șterge nota veche">✕</button></span>` : ""}${cards.map((c, i) => `<span class="cchip">${CARDS[c.k].e}${c.t ? ` <small>${esc(c.t)}</small>` : ""} ${c.m ? esc(c.m) : `<small>fără motiv</small>`}<button class="cx" data-act="delCard" data-i="${i}" data-l="${l.id}" data-s="${s.id}" ${dis} aria-label="Scoate cartonașul">✕</button></span>`).join("")}</div>` : ""}`;
 }
 ACT.addCard = el => {
   const l = lesson(el.dataset.l), sid = el.dataset.s, k = el.dataset.k, s = stu(sid), C = CARDS[k];
@@ -2996,24 +3080,26 @@ function printCards(s) {
   return `<h3>Cartonașe la comportament</h3><table><thead><tr><th>Data</th><th>Ora</th><th>Cartonaș</th><th class="l">Motivul</th></tr></thead><tbody>${l.map(c => `<tr><td>${roDate(c.date)}</td><td>${esc(c.t || "")}</td><td>${CARDS[c.k].l}${gim ? ` (${CARDS[c.k].v})` : ""}</td><td class="l">${esc(c.m || "")}</td></tr>`).join("")}</tbody></table>`;
 }
 
-/* ---------- B: verificarea cunoștințelor (oral sau scris) ----------
-   d.bs = [ { v: "8", d: "2026-11-15" } ] – notele B ale elevului la evaluare, cu data.
-   B = media lor, rotunjită la notă întreagă (de la ,50 în sus). Intră mereu în medie.
-   e.bType = "oral" | "scris" – cum verifici la evaluarea respectivă (implicit oral). */
-const XN = { b: "bs", c: "cs" }; // notele adăugate de mână: B în d.bs, C în d.cs
+/* ---------- NB puse în evaluare (fostele note B) și note C manuale ----------
+   d.bs = [ { v: "8", d: "2026-11-15", m: "motivul" } ] – note bonus (NB) puse din evaluare, cu data.
+   Notele vechi, fără câmpul m, au fost note orale (B): apar ca NB „Răspuns oral”. Fiecare NB e o notă în șir.
+   d.cs = notele C manuale: intră în NC, fiecare cât o oră. */
+const XN = { b: "bs", c: "cs" }; // notele adăugate de mână: NB în d.bs, C în d.cs
 function xList(d, k) { return ((d && d[XN[k]]) || []).filter(x => x && num(x.v) !== null); }
 function bList(d) { return xList(d, "b"); }
 function cmList(d) { return xList(d, "c"); }
-function calcB(d) { const m = mean(bList(d).map(x => num(x.v))); return m === null ? null : roundNote(m); }
-function bLabel(e) { return e && e.bType === "scris" ? "B – scris" : "B – oral"; }
-function xLabel(e, k) { return k === "c" ? "C – notă manuală" : bLabel(e); }
+function xLabel(e, k) { return k === "c" ? "C – notă manuală" : "NB – notă bonus"; }
 /* bulinuțele notelor B sau C (k = "b" | "c"), cu ✕ pentru ștergere */
 function noteChips(e, s, dis, k) {
   const d = e.data[s.id], bl = xList(d, k);
-  return bl.map((x, i) => `<span class="bchip" title="${x.d ? roDate(x.d) : ""}">${fmtN(num(x.v))}${dis ? "" : `<button class="cx" data-act="delNote" data-k="${k}" data-e="${e.id}" data-s="${s.id}" data-i="${i}" aria-label="Șterge nota">✕</button>`}</span>`).join("")
-    + (k === "b" && bl.length > 1 ? `<span class="bavg">= <b>${calcB(d)}</b></span>` : "");
+  return bl.map((x, i) => `<span class="bchip ${k === "b" ? "nl" : ""}" title="${x.d ? roDate(x.d) : ""}${k === "b" ? ` · ${esc(x.m !== undefined ? x.m || "fără motiv" : "Răspuns oral")}` : ""}">${fmtN(num(x.v))}${dis ? "" : `<button class="cx" data-act="delNote" data-k="${k}" data-e="${e.id}" data-s="${s.id}" data-i="${i}" aria-label="Șterge nota">✕</button>`}</span>`).join("");
 }
-function addNote(e, s, k, v) { if (e.closed) return; const d = edata(e, s.id); d[XN[k]].push({ v: String(num(v)), d: todayISO() }); save(); refreshNotes(e, s); }
+/* NB într-o evaluare: ⭐ cele de la lecții (se șterg din Lecție) + cele puse aici */
+function nbChips(e, s, dis) {
+  const r = studentEval(e, s); if (r.scutit) return "–";
+  return r.nlL.map(x => `<span class="bchip nl" style="padding-right:8px" title="${roDate(x.d)} · ${esc(x.m || "fără motiv")} · de la lecție">${NB_STAR}${fmtN(num(x.v))}</span>`).join("") + noteChips(e, s, dis, "b");
+}
+function addNote(e, s, k, v, m) { if (e.closed) return; const d = edata(e, s.id), x = { v: String(num(v)), d: todayISO() }; if (k === "b") x.m = m || ""; d[XN[k]].push(x); save(); refreshNotes(e, s); }
 ACT.delNote = el => {
   const e = ev(el.dataset.e), s = stu(el.dataset.s), k = el.dataset.k; if (!e || !s || e.closed || !XN[k]) return;
   const d = edata(e, s.id), x = xList(d, k)[+el.dataset.i]; if (!x) return;
@@ -3024,36 +3110,54 @@ ACT.delNote = el => {
 function refreshNotes(e, s) {
   if ($(`#evT [data-sid="${s.id}"]`)) { updEvalRow(e, s); updEvalFoot(e, evalOpts(e)); }
   const card = $(`.scard[data-sid="${s.id}"][data-k]`);
-  if (card) { const k = card.dataset.k, bc = $(".bchips", card); if (bc) bc.innerHTML = noteChips(e, s, hasScutireAn(s) || e.closed, k); const rn = $(".rnote", card); if (rn) { const r = studentEval(e, s); rn.textContent = (k === "c" ? r.C : r.B) ?? ""; } }
+  if (card) { const k = card.dataset.k, bc = $(".bchips", card); if (bc) bc.innerHTML = noteChips(e, s, hasScutireAn(s) || e.closed, k); const rn = $(".rnote", card); if (rn) { const r = studentEval(e, s); rn.textContent = k === "c" ? r.C ?? "" : ""; } }
 }
 
-/* ---------- ⭐ NL – notă la lecție ----------
-   l.nl = { idElev: [ { v: "10", t: "HH:MM" } ] } – se dă din ecranul Lecție.
-   Intră la modulul datei lecției, ca probă A „⭐ NL”: NL = media notelor rotunjită; contează doar la cine are NL. */
+/* ---------- ⭐ NB – notă bonus (fostul ⭐ NL) ----------
+   l.nl = { idElev: [ { v: "10", t: "HH:MM", m: "motivul" } ] } – se dă din ecranul Lecție (motivul e opțional).
+   Fiecare NB este o notă de sine stătătoare în șirul de note și intră în MA. */
 function lessonNL(l, sid) { return ((l.nl || {})[sid] || []).filter(x => x && num(x.v) !== null); }
 function nlOfEval(e, s) {
   const out = [];
-  S.lessons.filter(l => l.evalId === e.id && !attOf(l, s.id)).sort((a, b) => a.date.localeCompare(b.date)).forEach(l => lessonNL(l, s.id).forEach(x => out.push({ v: x.v, t: x.t, d: l.date, l })));
+  S.lessons.filter(l => l.evalId === e.id && !attOf(l, s.id)).sort((a, b) => a.date.localeCompare(b.date)).forEach(l => lessonNL(l, s.id).forEach(x => out.push({ v: x.v, t: x.t, m: x.m || "", d: l.date, l })));
   return out;
 }
-function evalHasNL(e) { return !isPrimE(e) && S.lessons.some(l => l.evalId === e.id && l.nl && Object.values(l.nl).some(a => a && a.length)); }
-function nlChips(r) {
-  return (r.nlL || []).map(x => `<span class="bchip nl" style="padding-right:8px" title="${roDate(x.d)}">${fmtN(num(x.v))}</span>`).join("") + ((r.nlL || []).length > 1 ? `<span class="bavg">= <b>${r.NL}</b></span>` : "");
+/* fereastra pentru o notă bonus: nota (10…5 sau alta) și motivul, opțional */
+function nbDialog(s, sub, put) {
+  let sel = 10;
+  const d = modal(`${NB_STAR.replace('class="nbs"', 'class="nbs" style="width:20px;height:20px"')} NB – ${esc(s.name)}`, `
+    <p class="small muted" style="margin-top:0">${sub}</p>
+    <div class="nlpick">${[10, 9, 8, 7, 6, 5].map(n => `<button type="button" class="btn ${n === 10 ? "" : "ghost"}" data-nb="${n}">${n}</button>`).join("")}</div>
+    <label class="f" style="margin-top:12px">Altă notă (1–10)<input id="nbV" inputmode="decimal"></label>
+    <label class="f">Pentru ce? <span class="muted" style="font-weight:400">– opțional</span><input id="nbT" placeholder="ex. implicare"></label>
+    ${pickerHtml("bonus", "nbT")}
+    ${keepHtml("nbKeep")}`,
+    `<button class="btn ghost" data-x>Renunță</button><button class="btn" id="nbOk">Pune nota</button>`,
+    d => bindPicker(d, "nbT", false));
+  const mark = () => $$("[data-nb]", d).forEach(b => { const on = +b.dataset.nb === sel && $("#nbV", d).value.trim() === ""; b.classList.toggle("ghost", !on); });
+  $$("[data-nb]", d).forEach(b => b.onclick = () => { sel = +b.dataset.nb; $("#nbV", d).value = ""; mark(); });
+  $("#nbV", d).oninput = mark;
+  $("#nbOk", d).onclick = () => {
+    const o = $("#nbV", d).value.trim(); if (o !== "" && !validVal("b", o)) { toast("Scrie o notă de la 1 la 10."); return; }
+    const v = o !== "" ? o : sel, m = $("#nbT", d).value.trim();
+    if (m && $("#nbKeep", d).checked) rememberIn("bonus", m);
+    put(String(num(v)), m); d.close(); toast(`NB ${fmtN(num(v))} – ${s.name}`);
+  };
 }
 ACT.addNL = el => {
   const l = lesson(el.dataset.l), sid = el.dataset.s, s = stu(sid), e = ev(l.evalId); if (!e || e.closed) return;
-  const d = modal(`⭐ NL – ${esc(s.name)}`, `
-    <p class="small muted" style="margin-top:0">Notă la lecție. Intră la proba A „⭐ NL” din ${esc(e.name)} și contează doar la elevii care au NL.</p>
-    <div class="nlpick">${[10, 9, 8, 7].map(n => `<button class="btn" data-nl="${n}">${n}</button>`).join("")}</div>
-    <label class="f" style="margin-top:12px">Altă notă (1–10)<input id="nlV" inputmode="decimal"></label>`,
-    `<button class="btn ghost" data-x>Renunță</button><button class="btn" id="nlOk">Pune nota</button>`);
-  const put = v => { l.nl = l.nl || {}; (l.nl[sid] = l.nl[sid] || []).push({ v: String(num(v)), t: l.date === todayISO() ? nowHM() : "" }); save(); d.close(); refreshOra(l); toast(`⭐ NL ${fmtN(num(v))} – ${s.name}`); };
-  $$("[data-nl]", d).forEach(b => b.onclick = () => put(b.dataset.nl));
-  $("#nlOk", d).onclick = () => { const v = $("#nlV", d).value.trim(); if (v === "" || !validVal("b", v)) { toast("Scrie o notă de la 1 la 10."); return; } put(v); };
+  nbDialog(s, `Notă bonus la lecția din ${roDate(l.date)} (${esc(e.name)}). Intră în șirul de note și în media anuală.`, (v, m) => {
+    l.nl = l.nl || {}; (l.nl[sid] = l.nl[sid] || []).push({ v, t: l.date === todayISO() ? nowHM() : "", m }); save(); refreshOra(l);
+  });
+};
+/* NB pusă din evaluare (tabel sau carduri) */
+ACT.addNBe = el => {
+  const e = ev(el.dataset.e), s = stu(el.dataset.s); if (!e || !s || e.closed || hasScutireAn(s)) return;
+  nbDialog(s, `Notă bonus pusă din ${esc(e.name)}, cu data de azi. Intră în șirul de note și în media anuală.`, (v, m) => addNote(e, s, "b", v, m));
 };
 ACT.delNL = el => {
   const l = lesson(el.dataset.l), sid = el.dataset.s, a = (l.nl || {})[sid] || [], x = a[+el.dataset.i]; if (!x) return;
-  if (!confirmBox(`Ștergi ⭐ NL ${fmtN(num(x.v))} a elevului ${stu(sid).name}?`)) return;
+  if (!confirmBox(`Ștergi ⭐ NB ${fmtN(num(x.v))}${x.m ? ` („${x.m}”)` : ""} a elevului ${stu(sid).name}?`)) return;
   a.splice(+el.dataset.i, 1); if (!a.length) delete l.nl[sid];
   save(); refreshOra(l);
 };
@@ -3658,18 +3762,43 @@ function normalize6(s) {
 
 /* ---------- închiderea unei evaluări (notele se fixează) ---------- */
 function closeEvalSnap(e) {
+  if (!isPrimE(e) && !e.ncAw) awardNC(e);
   e.snap = {};
-  studentsOf(e.classId).forEach(s => { const r = studentEval(e, s); e.snap[s.id] = r.prim ? { Q: r.Q } : { M: r.M, F: r.F }; });
+  studentsOf(e.classId).forEach(s => { const r = studentEval(e, s); e.snap[s.id] = r.prim ? { Q: r.Q } : { C: r.C }; });
   e.closed = true;
 }
 
+/* ---------- NC acordată (v1.15) ----------
+   e.ncAw = { d: data acordării, v: { idElev: nota NC } }. Lipsește = neacordată (evaluările vechi). */
+function awardNC(e, sid) {
+  const list = sid ? [stu(sid)] : studentsOf(e.classId);
+  if (!e.ncAw) e.ncAw = { d: todayISO(), v: {} };
+  list.forEach(s => { const r = studentEval(e, s); if (!r.scutit && r.Ccalc !== null) e.ncAw.v[s.id] = r.Ccalc; });
+}
+ACT.awardNC = el => {
+  const e = ev(el.dataset.e); if (!e || e.closed) return;
+  const st = studentsOf(e.classId).filter(s => { const r = studentEval(e, s); return !r.scutit && r.Ccalc !== null; });
+  if (!st.length) { toast("Niciun elev nu are încă ore notate în această evaluare."); return; }
+  if (!confirmBox(`Acorzi nota la comportament (NC) pentru ${e.name}?\n\nNC se fixează la media de azi pentru ${st.length} ${st.length === 1 ? "elev" : "elevi"} și primește data ${roDate(todayISO())}. Cartonașele date după aceea nu o mai schimbă.`)) return;
+  e.ncAw = null; awardNC(e); save(); render(); toast(`NC acordată – ${roDate(e.ncAw.d)}`);
+};
+ACT.unawardNC = el => {
+  const e = ev(el.dataset.e); if (!e || e.closed || !e.ncAw) return;
+  if (!confirmBox("Anulezi acordarea NC? Nota la comportament revine la media calculată din ore și redevine provizorie.")) return;
+  e.ncAw = null; save(); render();
+};
+/* din pop-up: acordă sau scoate NC la un singur elev */
+ACT.awardNC1 = el => { const e = ev(el.dataset.e); if (!e || e.closed) return; awardNC(e, el.dataset.s); save(); render(); toast("NC acordată"); };
+ACT.unawardNC1 = el => { const e = ev(el.dataset.e); if (!e || e.closed || !e.ncAw) return; delete e.ncAw.v[el.dataset.s]; if (!Object.keys(e.ncAw.v).length) e.ncAw = null; save(); render(); };
+
 /* ---------- media anuală ----------
-   note: media notelor întregi de pe module, cu două zecimale; modulul în curs intră cu nota de până azi.
+   gimnaziu (v1.15): MA = media tuturor notelor din șir (NP, NB, NC), cu două zecimale – vezi gradesOf.
    calificative: sugestia = calificativul cel mai des întâlnit pe module; cel anual îl alege profesorul (s.anQ). */
 function modEvals(cid) { return evalsOf(cid).filter(e => typeof e.mod === "number"); }
 function annualOf(s) {
   const c = cls(s.classId); if (!c || c.ciclu === "prep") return null;
   const prim = c.ciclu === "primar", t = todayISO(), scut = hasScutireAn(s);
+  if (!prim) { const g = gradesOf(s); return { prim, notes: g.notes, n: g.notes.length, avg: g.avg, prov: g.prov, scut }; }
   const items = modEvals(c.id).map(e => {
     const r = studentEval(e, s), m = yearMods(c.year)[e.mod] || {};
     return { e, r, v: scut ? null : prim ? r.Q : r.F, cur: !e.closed && !!m.from && !!m.to && t >= m.from && t <= m.to, done: e.closed || (!!m.to && t > m.to) };
@@ -3679,19 +3808,52 @@ function annualOf(s) {
   if (prim) return { prim, items, n: vals.length, sug: suggestQ(vals.map(x => x.v)), Q: scut ? null : (QV[s.anQ] ? s.anQ : null), prov, scut };
   return { prim, items, n: vals.length, avg: vals.length ? r2(mean(vals.map(x => x.v))) : null, prov, scut };
 }
-function annualLine(a) { return `${a.prov ? "provizorie" : "finală"} · din ${a.n} ${a.n === 1 ? "modul" : "module"}`; }
-function annualPill(s) {
-  const a = annualOf(s); if (!a || a.scut || !a.n) return "";
-  if (a.prim) return `<span class="pill" title="Calificativ anual ${a.Q ? "ales" : "– sugestie"} · ${annualLine(a)}">An: ${a.Q || `<span style="font-weight:500">sugestie ${a.sug}</span>`}</span>`;
-  return `<span class="pill ${a.avg < 5 ? "p-bad" : ""}" title="Media anuală ${annualLine(a)}">An: ${fmt2(a.avg)}${a.prov ? "*" : ""}</span>`;
+function annualLine(a) { return `${a.prov ? "provizorie" : "finală"} · din ${a.n} ${a.prim ? (a.n === 1 ? "modul" : "module") : (a.n === 1 ? "notă" : "note")}`; }
+function annualPill(s) { // MA = media anuală (gimnaziu), CA = calificativ anual (primar); mereu afișată, aliniată la dreapta
+  const a = annualOf(s); if (!a || a.scut) return "";
+  const tip = a.n ? annualLine(a) : a.prim ? "nicio notă pe module încă" : "nicio notă încă";
+  if (a.prim) return `<span class="pill pann ${a.Q === "I" ? "p-bad" : ""}" title="Calificativ anual ${a.Q ? "ales" : a.sug ? "– sugestie" : ""} · ${tip}">CA: ${a.Q || (a.sug ? `<span style="font-weight:500">sugestie ${a.sug}</span>` : "–")}</span>`;
+  return `<span class="pill pann ${a.avg !== null && a.avg < 5 ? "p-bad" : ""}" title="Media anuală · ${tip}">MA: ${a.avg === null ? "–" : fmt2(a.avg) + (a.prov ? "*" : "")}</span>`;
 }
 function annualCard(s) {
   const a = annualOf(s); if (!a) return "";
   if (a.scut) return `<div class="annual"><span><b>Situația anuală</b><br><small class="muted">scutit medical</small></span></div>`;
   if (a.prim) return `<div class="annual"><span><b>Calificativ anual</b><br><small class="muted">${annualLine(a)}${a.sug ? ` · sugestie <b>${a.sug}</b>` : ""}</small></span>
     <div class="qbtns">${QUAL.map(q => `<button type="button" class="qb ${a.Q === q ? "on" : ""} ${a.sug === q ? "sug" : ""}" data-act="setAnQ" data-s="${s.id}" data-q="${q}" title="${QNAME[q]}">${q}</button>`).join("")}</div></div>`;
-  return `<div class="annual"><span><b>Media anuală</b><br><small class="muted">${a.n ? annualLine(a) : "nicio notă pe module încă"}</small></span><b class="annv ${a.avg !== null && a.avg < 5 ? "low" : ""}">${a.avg === null ? "–" : fmt2(a.avg)}</b></div>`;
+  return `<div class="annual"><span><b>Media anuală (MA)</b><br><small class="muted">${a.n ? annualLine(a) : "nicio notă încă"}</small></span><b class="annv ${a.avg !== null && a.avg < 5 ? "low" : ""}">${a.avg === null ? "–" : fmt2(a.avg)}${a.avg !== null && a.prov ? "*" : ""}</b></div>`;
 }
+/* apăsat pe o notă din șir: de unde vine */
+ACT.noteInfo = el => {
+  const s = stu(el.dataset.s), g = s && gradesOf(s), n = g && g.notes[+el.dataset.i - 1]; if (!n) return;
+  const e = n.e, row = (k, v) => `<tr><td class="muted" style="padding:4px 12px 4px 0;white-space:nowrap">${k}</td><td style="padding:4px 0">${v}</td></tr>`;
+  const ncX = n.k === "NC" && !n.r.ncAw;
+  let rows = row(ncX ? "Data (estimată)" : n.k === "NC" ? "Acordată la" : "Data", n.d ? roDate(n.d) + (n.t ? ` · ora ${esc(n.t)}` : "") + (ncX ? ` <span class="muted small">– sfârșitul modulului</span>` : "") : "–") + row("Evaluarea", esc(e.name));
+  let go2 = `#/eval/${e.id}`, goT = "Deschide evaluarea", extra = "";
+  if (n.k === "NP") {
+    const p = n.p, x = n.res, u = p.unit ? ` ${esc(p.unit)}` : "";
+    rows += row("Proba", `<b>${esc(p.name)}</b>${p.optional ? " (opțională)" : ""}`);
+    if (p.mode === "barem") rows += row("Rezultat", `${p.initial && num(x.i) !== null ? `inițial ${fmtN(num(x.i))}${u} → final ` : ""}<b>${fmtN(num(x.r))}${u}</b> (barem)`);
+    else if (p.mode === "plecare") rows += row("Execuție", `plecare ${esc(x.v)}, ${num(x.g) || 0} depunctări`);
+    else rows += row("Nota", "scrisă direct");
+    if (n.raw !== n.v) rows += row("Calcul", `${fmtN(n.raw)} → rotunjit ${n.v}`);
+  } else if (n.k === "NB") {
+    rows += row("Pentru ce", n.m ? `<b>${esc(n.m)}</b>` : `<span class="muted">fără motiv</span>`);
+    rows += row("Pusă din", n.l ? "lecție" : "evaluare");
+    if (n.raw !== n.v) rows += row("Nota dată", fmtN(n.raw));
+    if (n.l) { go2 = `#/clasa/${n.l.classId}/ora/${n.l.id}`; goT = "Deschide lecția"; }
+  } else {
+    const r = n.r, cl = cardsOfEval(e, s);
+    rows += row("Ore notate", r.cN ? `${r.cN} · media ${fmt2(r.cOre)}` : "–");
+    if (r.cmL.length) rows += row("Note C manuale", r.cmL.map(x => fmtN(num(x.v))).join(", "));
+    rows += row("Cartonașe", cl.length ? cl.map(c => `${CARDS[c.k].e} ${roDate(c.date).slice(0, 5)}${c.m ? ` – ${esc(c.m)}` : ""}`).join("<br>") : "niciunul");
+    if (!r.ncAw) rows += row("Stare", "neacordată încă · media de până azi");
+    else { rows += row("Stare", e.closed ? "acordată · evaluare închisă" : "acordată – nu se mai schimbă"); if (r.Ccalc !== null && r.Ccalc !== r.C) rows += row("Media orelor acum", `${r.Ccalc} <span class="muted small">(s-a schimbat după acordare)</span>`); }
+    if (!e.closed) extra = r.ncAw ? `<button class="btn ghost" data-x data-act="unawardNC1" data-e="${e.id}" data-s="${s.id}">Scoate acordarea</button>` : `<button class="btn sec" data-x data-act="awardNC1" data-e="${e.id}" data-s="${s.id}">☐ Acordă NC</button>`;
+  }
+  modal(`${noteTag(n)}: ${n.v}${n.prov ? "*" : ""} · ${NK[n.k]}`, `<p class="small muted" style="margin-top:0">${esc(s.name)}</p><table style="border-collapse:collapse;font-size:.95rem">${rows}</table>
+    <div class="annual" style="margin-top:12px"><span><b>MA</b><br><small class="muted">din ${g.notes.length} ${g.notes.length === 1 ? "notă" : "note"}</small></span><b class="annv">${g.avg === null ? "–" : fmt2(g.avg)}${g.prov ? "*" : ""}</b></div>`,
+    `<button class="btn ghost" data-x>Închide</button>${extra}<button class="btn" data-x data-act="goto" data-h="${go2}">${goT}</button>`);
+};
 ACT.setAnQ = el => { const s = stu(el.dataset.s); s.anQ = s.anQ === el.dataset.q ? "" : el.dataset.q; save(); render(); };
 
 /* pagina „Situația anuală” a unei clase */
@@ -3702,6 +3864,24 @@ function vAnual(v, cid) {
   S.ui.lastClass = cid;
   const curIdx = es.findIndex(e => { const m = yearMods(c.year)[e.mod] || {}; return m.from && m.to && t >= m.from && t <= m.to; });
   const A = st.map(s => ({ s, a: annualOf(s) }));
+  if (!prim) {
+    v.innerHTML = `
+    <a href="#/evaluari/${cid}" class="backbtn" aria-label="Înapoi"><b>←</b><span>Evaluări ${esc(c.name)}</span></a>
+    <h1>Situația anuală · ${esc(c.name)} ${tipBtn("anual", c.id)}</h1>
+    <p class="sub">${esc(c.year)} · MA = media tuturor notelor (NP, NB, NC) · * = provizorie</p>
+    <div class="row" style="margin-bottom:12px"><span class="grow"></span>
+      <button class="btn ghost sm" data-act="printAnual" data-c="${cid}">🖨️ Printează</button>
+      <button class="btn ghost sm" data-act="csvAnual" data-c="${cid}">📊 Excel</button></div>
+    ${st.length ? `<div class="card scroll-x" style="padding:0"><table class="t" id="anT">
+      <thead><tr><th>Nr.</th><th class="stick">Nume și prenume</th><th class="grp gA" style="text-align:left">Note</th><th class="grp gA">Nr. note</th><th class="grp gC">MA</th></tr></thead>
+      <tbody>${A.map(({ s, a }, k) => `<tr class="${a.scut ? "off" : ""}"><td>${k + 1}</td><td class="stick"><a href="#/elev/${s.id}" style="color:inherit;text-decoration:none"><b>${esc(s.name)}</b></a></td>
+        ${a.scut ? `<td colspan="3"><span class="small" style="color:var(--blue)">scutit medical</span></td>`
+          : `<td style="text-align:left"><span class="pills" style="margin:0">${a.notes.map(n => notePill(s, n)).join("") || `<span class="muted small">nicio notă</span>`}</span></td><td>${a.n}</td>
+          <td class="fin ${a.avg !== null && a.avg < 5 ? "low" : ""}">${a.avg === null ? "" : fmt2(a.avg)}${a.avg !== null && a.prov ? `<span class="muted small">*</span>` : ""}</td>`}</tr>`).join("")}</tbody>
+      <tfoot><tr><td></td><td class="stick" style="background:var(--card2)">Media clasei</td><td></td><td></td><td>${fmt2(mean(A.filter(x => !x.a.scut).map(x => x.a.avg)))}</td></tr></tfoot>
+      </table></div>` : `<div class="card empty">Clasa nu are elevi.</div>`}`;
+    return;
+  }
   v.innerHTML = `
     <a href="#/evaluari/${cid}" class="backbtn" aria-label="Înapoi"><b>←</b><span>Evaluări ${esc(c.name)}</span></a>
     <h1>Situația anuală · ${esc(c.name)} ${tipBtn(prim ? "anualq" : "anual", c.id)}</h1>
@@ -3730,7 +3910,17 @@ function anualRows(cid) {
 }
 ACT.printAnual = el => {
   const { c, prim, es, rows } = anualRows(el.dataset.c);
-  let h = printHeader(`Situația anuală – Educație fizică și sport – ${esc(c.name)}`, `${esc(school(c.schoolId)?.name || "")} · ${c.year} · Profesor: ${esc(S.settings.profesor || "")} · ${prim ? "Calificative" : "Media anuală = media notelor de pe module"} · ${new Date().toLocaleDateString("ro-RO")}`);
+  let h = printHeader(`Situația anuală – Educație fizică și sport – ${esc(c.name)}`, `${esc(school(c.schoolId)?.name || "")} · ${c.year} · Profesor: ${esc(S.settings.profesor || "")} · ${prim ? "Calificative" : "MA = media tuturor notelor (NP = probă motrică, NB = notă bonus, NC = comportament)"} · ${new Date().toLocaleDateString("ro-RO")}`);
+  if (!prim) {
+    h += `<table><thead><tr><th>Nr.</th><th class="l">Nume și prenume</th><th class="l">Note</th><th>Nr. note</th><th>MA</th></tr></thead><tbody>`;
+    rows.forEach(({ s, a }, k) => {
+      h += `<tr><td>${k + 1}</td><td class="l">${esc(s.name)}</td>`;
+      h += a.scut ? `<td colspan="3">scutit medical</td>` : `<td class="l">${a.notes.map(n => `${noteTag(n)}: ${n.v}${n.prov ? "*" : ""}`).join(", ")}</td><td>${a.n}</td><td><b>${a.avg === null ? "" : fmt2(a.avg)}${a.avg !== null && a.prov ? "*" : ""}</b></td>`;
+      h += `</tr>`;
+    });
+    h += `</tbody></table><p style="font-size:10px">* medie sau notă provizorie</p><p style="margin-top:30px">Profesor: ${esc(S.settings.profesor || "____________________")} &nbsp;&nbsp;&nbsp; Semnătura: ____________________</p>`;
+    return doPrint(h, true);
+  }
   h += `<table><thead><tr><th>Nr.</th><th class="l">Nume și prenume</th>${es.map(e => `<th>${esc(e.name)}</th>`).join("")}${prim ? "<th>Sugestie</th><th>Calificativ anual</th>" : "<th>Media anuală</th>"}</tr></thead><tbody>`;
   rows.forEach(({ s, a }, k) => {
     h += `<tr><td>${k + 1}</td><td class="l">${esc(s.name)}</td>${a.items.map(x => `<td>${a.scut ? "–" : x.v ?? ""}</td>`).join("")}`;
@@ -3742,10 +3932,10 @@ ACT.printAnual = el => {
 };
 ACT.csvAnual = el => {
   const { c, prim, es, rows } = anualRows(el.dataset.c);
-  const head = ["Nr", "Nume", "Scutit", ...es.map(e => e.name), ...(prim ? ["Sugestie", "Calificativ anual"] : ["Media anuală", "Provizorie"])];
   const q = v => { v = v === null || v === undefined ? "" : String(v); return /[;"\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v; };
-  const out = rows.map(({ s, a }, k) => [k + 1, s.name, a.scut ? "da" : "", ...a.items.map(x => a.scut ? "" : x.v ?? ""),
-    ...(prim ? [a.scut ? "" : a.sug || "", a.scut ? "" : a.Q || ""] : [a.scut || a.avg === null ? "" : fmt2(a.avg), a.scut || a.avg === null ? "" : a.prov ? "da" : "nu"])]);
+  const head = prim ? ["Nr", "Nume", "Scutit", ...es.map(e => e.name), "Sugestie", "Calificativ anual"] : ["Nr", "Nume", "Scutit", "Note", "Nr. note", "Media anuală (MA)", "Provizorie"];
+  const out = rows.map(({ s, a }, k) => prim ? [k + 1, s.name, a.scut ? "da" : "", ...a.items.map(x => a.scut ? "" : x.v ?? ""), a.scut ? "" : a.sug || "", a.scut ? "" : a.Q || ""]
+    : [k + 1, s.name, a.scut ? "da" : "", a.scut ? "" : a.notes.map(n => `${noteTag(n)} ${n.v}`).join(", "), a.scut ? "" : a.n, a.scut || a.avg === null ? "" : fmt2(a.avg), a.scut || a.avg === null ? "" : a.prov ? "da" : "nu"]);
   download(new Blob(["﻿" + [head, ...out].map(r => r.map(q).join(";")).join("\r\n")], { type: "text/csv;charset=utf-8" }), `catalog-EFS-${c.name.replace(/\s+/g, "_")}-situatia-anuala-${c.year}.csv`);
 };
 
@@ -3757,26 +3947,28 @@ const TIPS = {
   lectie: x => {
     const [cid, lid] = x.split("|"), c = cls(cid), l = lesson(lid), gim = classGim(cid);
     return ["Lecția", `<p>Apasă <b>Absent</b> sau <b>Învoit</b> la cei care lipsesc. Pentru o abatere apasă ⚠️.</p>
-      ${gim ? `<p><b>Comportament (C)</b>: fără cartonaș = <b>10</b>, 🟨 = 8, 🟧 = 6, 🟥 = 4. Dacă un elev primește mai multe cartonașe, la lecția asta contează cel mai grav.</p>
-        <p>Nota C de la fiecare lecție intră la modulul în care cade data lecției. Dacă schimbi data, se schimbă și modulul.</p>`
+      ${gim ? `<p><b>Comportament (C)</b>: fără cartonaș = <b>10</b>, 🟨 = 8, 🟧 = 6, 🟥 = 4. Dacă un elev primește mai multe cartonașe, la lecția asta contează cel mai grav. Media orelor din modul devine nota <b>NC</b>.</p>
+        <p><b>☆ NB</b> (steluța albastră) = notă bonus pentru activitate sau implicare. Alegi nota și, dacă vrei, scrii pentru ce. Fiecare NB este o notă separată și intră în media anuală.</p>
+        <p>Notele de la fiecare lecție intră la modulul în care cade data lecției. Dacă schimbi data, se schimbă și modulul.</p>`
         : `<p>Cartonașele 🟨 🟧 🟥 rămân în istoricul elevului, dar nu intră în ${c && c.ciclu === "prep" ? "nicio evaluare" : "calificativ"}.</p>`}
       <p>${l && l.v !== 2 && gim ? "Lecție din versiunea veche: contează notele date atunci și cartonașele noi; cei fără notă nu primesc 10." : "Lecția se păstrează când apeși „Gata”, pui o absență sau dai un cartonaș."}</p>`];
   },
-  eval: x => ["Evaluarea", `<p>Nota finală se calculează din <b>A</b> (probele motrice), <b>B</b> (cunoștințele, verificate oral sau scris) și <b>C</b> (comportamentul), după formula de sus.</p>
-    <p><b>B</b> poate avea mai multe note. B este media lor, rotunjită, și intră mereu în medie. Elevul fără nicio notă B are media calculată doar din A și C. Butonul „🗣️ B – oral” schimbă în „B – scris”.</p>
-    <p><b>C</b> = media notelor de la ore și a notelor C puse de mână cu „+” (fiecare cât o oră), rotunjită. Notele C de mână contează doar la acest modul.</p>
-    <p><b>⭐ NL</b> (notă la lecție) se dă din ecranul Lecție, cu butonul ⭐. Intră în A ca o probă care contează doar la elevii care au NL.</p>
-    <p>„🗂️ Carduri” arată fiecare elev cu probele una sub alta; „▦ Tabel” arată toată clasa pe rânduri (pe telefon, probele stau una sub alta în celula elevului). Din „Proba A” poți vedea doar o probă; Nota A rămâne media tuturor probelor.</p>
-    <p><b>C</b> este media lecțiilor din perioada modulului: fără cartonaș = 10, 🟨 8, 🟧 6, 🟥 4 (la o lecție contează cel mai grav). Cartonașele se dau din pagina clasei, cu <a href="#/clasa/${esc(x)}" data-x>▶ Lecție</a>.</p>
+  eval: x => ["Evaluarea", `<p>Fiecare notă este de sine stătătoare și primește un număr în șirul de note al elevului, după dată: <b>NP1</b>, <b>NB2</b>, <b>NC3</b>…</p>
+    <p><b>NP</b> = nota la o probă motrică. Fiecare probă dă o notă separată, deci un modul poate avea mai multe NP.</p>
+    <p><b>NB</b> = notă bonus (activitate, implicare, răspuns oral…). O dai din Lecție, cu steluța albastră, sau de aici, cu „+ NB”. Poți scrie și pentru ce ai dat-o.</p>
+    <p><b>NC</b> = nota la comportament, una pe modul: media lecțiilor (fără cartonaș = 10, 🟨 8, 🟧 6, 🟥 4) și a notelor C puse de mână cu „+”, rotunjită. Are „*” până o acorzi cu „☐ Acordă NC”: atunci se fixează și primește data acordării. Până atunci intră provizoriu în MA. Cartonașele se dau din <a href="#/clasa/${esc(x)}" data-x>▶ Lecție</a>.</p>
+    <p><b>MA</b> = media tuturor notelor din an, cu două zecimale. Apasă pe o notă ca să vezi de unde vine.</p>
+    <p>„🗂️ Carduri” arată fiecare elev cu probele una sub alta; „▦ Tabel” arată toată clasa pe rânduri. Din „Proba” poți vedea doar o probă.</p>
     <p>Nu e nevoie să închizi modulul. Îl închizi doar dacă vrei să fixezi notele; la trecerea în anul următor se închid automat.</p>`],
   evalq: () => ["Evaluarea cu calificative", `<p>La probele cu barem, calificativul se dă din rezultat. La celelalte îl alegi direct.</p>
     <p><b>Calificativul final</b> îl alegi tu. Sugestia aplicației este calificativul cel mai des întâlnit la probe (la egalitate, cel mai bun).</p>
     <p>Cartonașele nu intră în calificativ.</p>`],
   rapid: () => ["Introducere rapidă", `<p>Alege sus ce notezi, apoi treci prin listă. <b>Enter</b> = elevul următor.</p>
     <p>La calificativul final, butonul cu chenar punctat este sugestia aplicației.</p>`],
-  anual: () => ["Situația anuală", `<p><b>Media anuală</b> = media notelor întregi de pe module, afișată cu două zecimale.</p>
-    <p>Modulul în curs (colorat albastru) intră cu nota de până azi. Un modul intră în medie doar dacă nota lui se poate calcula, adică după ce sunt trecute probele.</p>
-    <p><b>*</b> = medie provizorie: anul nu s-a încheiat sau lipsesc note pe unele module.</p>`],
+  anual: () => ["Situația anuală", `<p><b>MA</b> = media tuturor notelor din șir (NP, NB și NC), cu două zecimale.</p>
+    <p>Notele sunt numerotate după dată: NP1, NB2, NC3… Apasă pe o notă ca să vezi de unde vine.</p>
+    <p><b>*</b> = provizorie: o notă NC încă neacordată se mai poate schimba, iar anul nu s-a încheiat.</p>
+    <p>Scutiții medical pe tot anul nu primesc note și nu au medie.</p>`],
   anualq: () => ["Situația anuală", `<p>Calificativul anual îl alegi tu. Sugestia este calificativul cel mai des întâlnit pe module (la egalitate, cel mai bun).</p>
     <p>Modulul în curs (colorat albastru) intră cu calificativul de până azi.</p>`]
 };
